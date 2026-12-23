@@ -107,3 +107,6 @@ InitTestScene*.unity*
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# Arquivos de trabalho locais (pacote original de modelos etc.): ficam fora do Git e do Unity
+/_ArquivosLocais/

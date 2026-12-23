@@ -13,19 +13,6 @@ MonoBehaviour:
   m_Name: DATABASE
   m_EditorClassIdentifier: 
   components:
-  - {fileID: 11400000, guid: c95ff80f0c1f703f0bfe3be4ee7bfa8b, type: 2}
-  - {fileID: 11400000, guid: 855d750abeaadfda09bb299840cc89ed, type: 2}
-  - {fileID: 11400000, guid: 9ff912cddb2ff6ac3ba04fb38b2f4ac2, type: 2}
-  - {fileID: 11400000, guid: 17a8bbc4d237c5e09bdd65d8e414cb8e, type: 2}
-  - {fileID: 11400000, guid: b01bb440b41c4452ca64a0499ab0cbad, type: 2}
-  - {fileID: 11400000, guid: 8a8b0ad69447e5f30b6b6e86200a9ffd, type: 2}
-  - {fileID: 11400000, guid: 9293db999b6eb7931b42be6563268570, type: 2}
-  - {fileID: 11400000, guid: 7c115513b43a50afeb57c4c15139c24d, type: 2}
-  - {fileID: 11400000, guid: 63c7f6473a17efee8a7b7e916abff230, type: 2}
-  - {fileID: 11400000, guid: 62dc875ae1714e1f9bd60457ae437f39, type: 2}
-  - {fileID: 11400000, guid: ed043860bc4f5a2358483be4b54d0a30, type: 2}
-  - {fileID: 11400000, guid: 429156d447706f86e829cea6578d6f99, type: 2}
-  - {fileID: 11400000, guid: 96563391cb27f542cb8ff4838973ef5a, type: 2}
   - {fileID: 11400000, guid: a9721109ee2a39d58912db091e1f0303, type: 2}
   - {fileID: 11400000, guid: e32256c5f16a72b2c922f74b88c1c35a, type: 2}
   - {fileID: 11400000, guid: c6ee78180bdddf1b4bab8cc593eeeafd, type: 2}

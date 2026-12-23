@@ -1128,7 +1128,6 @@ GameObject:
   m_Component:
   - component: {fileID: 471118928}
   - component: {fileID: 471118930}
-  - component: {fileID: 471118931}
   m_Layer: 5
   m_Name: ShopRoot
   m_TagString: Untagged
@@ -1177,23 +1176,6 @@ MonoBehaviour:
   cardPrefab: {fileID: 9053331247286679635, guid: bb787d7b01d12054b9708c44872c6a03,
     type: 3}
   emptyText: {fileID: 565497637}
---- !u!114 &471118931
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 471118927}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: eb88cc02a6ee6c54d9ab08e4d7cf1837, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  shopRoot: {fileID: 471118928}
-  shopWindow: {fileID: 388247804}
-  tabContainer: {fileID: 2109690776}
-  btnShop: {fileID: 456163253}
-  budgetText: {fileID: 321539100}
 --- !u!1 &482623893
 GameObject:
   m_ObjectHideFlags: 0
@@ -3779,58 +3761,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1437072832
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1437072834}
-  - component: {fileID: 1437072833}
-  m_Layer: 0
-  m_Name: CompatibilityTest
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1437072833
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1437072832}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 87f54e6fd942c0cde9f27e8b8c672ee5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  motherboard: {fileID: 11400000, guid: c95ff80f0c1f703f0bfe3be4ee7bfa8b, type: 2}
-  cpu: {fileID: 11400000, guid: b01bb440b41c4452ca64a0499ab0cbad, type: 2}
-  ram: {fileID: 11400000, guid: ed043860bc4f5a2358483be4b54d0a30, type: 2}
-  storage:
-  - {fileID: 11400000, guid: 96563391cb27f542cb8ff4838973ef5a, type: 2}
-  gpu: {fileID: 11400000, guid: 9293db999b6eb7931b42be6563268570, type: 2}
-  psu: {fileID: 11400000, guid: 63c7f6473a17efee8a7b7e916abff230, type: 2}
-  cooler: {fileID: 11400000, guid: 9ff912cddb2ff6ac3ba04fb38b2f4ac2, type: 2}
---- !u!4 &1437072834
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1437072832}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 265.5, y: 349, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1463182651
 GameObject:
   m_ObjectHideFlags: 0
@@ -4949,7 +4879,6 @@ GameObject:
   - component: {fileID: 2009138957}
   - component: {fileID: 2009138956}
   - component: {fileID: 2009138955}
-  - component: {fileID: 2009138954}
   - component: {fileID: 2009138953}
   - component: {fileID: 2009138959}
   - component: {fileID: 2009138960}
@@ -4975,29 +4904,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 51b8e10211649809cb2085b2853fb67d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &2009138954
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2009138952}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b537d07e4e461fd0f95653add1d269fd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  parts:
-  - {fileID: 11400000, guid: b01bb440b41c4452ca64a0499ab0cbad, type: 2}
-  - {fileID: 11400000, guid: c95ff80f0c1f703f0bfe3be4ee7bfa8b, type: 2}
-  - {fileID: 11400000, guid: 9ff912cddb2ff6ac3ba04fb38b2f4ac2, type: 2}
-  - {fileID: 11400000, guid: 62dc875ae1714e1f9bd60457ae437f39, type: 2}
-  - {fileID: 11400000, guid: 855d750abeaadfda09bb299840cc89ed, type: 2}
-  - {fileID: 11400000, guid: ed043860bc4f5a2358483be4b54d0a30, type: 2}
-  - {fileID: 11400000, guid: 9293db999b6eb7931b42be6563268570, type: 2}
-  - {fileID: 11400000, guid: 429156d447706f86e829cea6578d6f99, type: 2}
-  - {fileID: 11400000, guid: 96563391cb27f542cb8ff4838973ef5a, type: 2}
-  - {fileID: 11400000, guid: 17a8bbc4d237c5e09bdd65d8e414cb8e, type: 2}
 --- !u!114 &2009138955
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5095,7 +5001,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   catalog: {fileID: 11400000, guid: 528fdd312024643589d1f2300dc44ba1, type: 2}
-  fallbackCase: {fileID: 11400000, guid: 85067ade952afbf41b94946d20f8fe5f, type: 2}
+  fallbackCase: {fileID: 11400000, guid: 3bfb7a1b1c6a8afb0bf217c90c3d16d6, type: 2}
   parkingOrigin: {fileID: 1666713079}
   inspectTimeCost: 5
   cleanTimeCost: 8
@@ -5690,7 +5596,6 @@ SceneRoots:
   m_Roots:
   - {fileID: 470173797}
   - {fileID: 798190300}
-  - {fileID: 1437072834}
   - {fileID: 1247277079}
   - {fileID: 1497519127}
   - {fileID: 747084200}

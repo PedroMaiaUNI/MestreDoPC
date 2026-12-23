@@ -13,9 +13,6 @@ MonoBehaviour:
   m_Name: MAINTENANCE_CATALOG
   m_EditorClassIdentifier: 
   cases:
-  - {fileID: 11400000, guid: 85067ade952afbf41b94946d20f8fe5f, type: 2}
-  - {fileID: 11400000, guid: a65ca070d0be5a4d2bf083c88e59b572, type: 2}
-  - {fileID: 11400000, guid: 7059eae5a49ee5fb2a3de9a5c0f9d65c, type: 2}
   - {fileID: 11400000, guid: 3bfb7a1b1c6a8afb0bf217c90c3d16d6, type: 2}
   - {fileID: 11400000, guid: 254593f23f42dd3a6a54fb0520c15465, type: 2}
   - {fileID: 11400000, guid: 2a56ac8b288bc7a19833dcee64c2242b, type: 2}
