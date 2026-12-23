@@ -2145,7 +2145,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &652211155
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4095,6 +4095,7 @@ GameObject:
   - component: {fileID: 1643597134}
   - component: {fileID: 1643597133}
   - component: {fileID: 1643597132}
+  - component: {fileID: 1643597131}
   - component: {fileID: 1643597136}
   - component: {fileID: 1643597137}
   m_Layer: 5
@@ -4104,6 +4105,22 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &1643597131
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1643597130}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15c53a5b4439ed0f9860fa4cb391994a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  messageText: {fileID: 652211155}
+  issuesText: {fileID: 1613934682}
+  videoText: {fileID: 0}
+  messageDuration: 3
 --- !u!114 &1643597132
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -12,7 +12,7 @@ namespace MestreDoPC.EditorTools
     // Rode ANTES o menu "1 - Gerar pacote de peças". Não sobrescreve assets que já existem.
     public static class MissionPackGenerator
     {
-        private const string Root = "Assets/_Project/Data/ScriptableObjects";
+        private const string Root = "Assets/Project/Data/ScriptableObjects";
         private const string AssemblyFolder = Root + "/Missions/Assembly";
         private const string AIFolder = Root + "/Missions/AIChallenge";
         private const string CasesFolder = Root + "/Maintenance/Cases";

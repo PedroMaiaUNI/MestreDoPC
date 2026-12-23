@@ -14,8 +14,8 @@ namespace MestreDoPC
         public IEnumerable<T> GetAll<T>() where T : ComponentDataSO => components.OfType<T>();
 
         public IEnumerable<ComponentDataSO> GetByCategory(ComponentCategory category)
-            => components.Where(c => c.Category == category);
+            => components.Where(c => c != null && c.Category == category);
 
-        public ComponentDataSO GetById(string id) => components.FirstOrDefault(c => c.id == id);
+        public ComponentDataSO GetById(string id) => components.FirstOrDefault(c => c != null && c.id == id);
     }
 }

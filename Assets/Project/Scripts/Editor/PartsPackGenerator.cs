@@ -67,8 +67,8 @@ namespace MestreDoPC.EditorTools
     // Garante as 44 peças do pacote (reaproveita as que já existem, pelo id) e as coloca no ComponentDatabase.
     public static class PartsPackGenerator
     {
-        public const string PartsFolder = "Assets/_Project/Data/ScriptableObjects/Components";
-        public const string DbPath = "Assets/_Project/Data/ScriptableObjects/ComponentDatabase.asset";
+        public const string PartsFolder = "Assets/Project/Data/ScriptableObjects/Components";
+        public const string DbPath = "Assets/Project/Data/ScriptableObjects/ComponentDatabase.asset";
 
         [MenuItem("Tools/MestreDoPC/Pacote de missões/1 - Gerar pacote de peças")]
         public static void Generate()
