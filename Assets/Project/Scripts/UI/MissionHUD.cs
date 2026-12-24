@@ -17,7 +17,7 @@ namespace MestreDoPC
 
             if (!briefShown)
             {
-                briefText.text = $"<b>{s.Mission.title}</b>\n{s.Mission.clientBrief}";
+                briefText.text = $"<b>{s.Mission.title}</b>\n{s.Mission.clientBrief}\n{ClientWishes.Summary(s.Mission)}";
                 briefShown = true;
             }
 

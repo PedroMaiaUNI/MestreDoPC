@@ -23,6 +23,8 @@ namespace MestreDoPC.EditorTools
         // ---------------------------------------------------------------------------------
         //  Estruturas de dados (só para este gerador)
         // ---------------------------------------------------------------------------------
+        private const int CaseAllowance = 200;   // verba do gabinete, somada ao orçamento de cada missão
+
         private class MissionDef
         {
             public string id, title, brief;
@@ -205,7 +207,7 @@ namespace MestreDoPC.EditorTools
             m.clientBrief = WithRequirements(d);
             m.mode = mode;
             m.difficulty = d.diff;
-            m.budget = d.budget;
+            m.budget = d.budget + CaseAllowance;
             m.timeLimitSeconds = d.time;
             m.minRamGB = d.ram;
             m.minStorageGB = d.storage;
@@ -225,7 +227,7 @@ namespace MestreDoPC.EditorTools
             if (d.vram > 0) req.Add($"vídeo com {d.vram}+ GB de memória de vídeo");
 
             string time = d.time > 0 ? $" Tempo: {d.time / 60}:{d.time % 60:00}." : "";
-            return $"{d.brief}\n\nRequisitos: {string.Join(" | ", req)}. Orçamento: R$ {d.budget:N0}.{time}";
+            return $"{d.brief}\n\nRequisitos: {string.Join(" | ", req)}. Orçamento: R$ {d.budget + CaseAllowance:N0}.{time}";
         }
 
         private static MaintenanceCaseDataSO EnsureCase(CaseDef d, Dictionary<string, ComponentDataSO> parts)
@@ -390,6 +392,8 @@ namespace MestreDoPC.EditorTools
             var psus = parts.OfType<PsuDataSO>().ToList();
             var coolers = parts.OfType<CoolerDataSO>().Where(c => c.soldSeparately).ToList();
 
+            var cases = parts.OfType<CaseDataSO>().OrderBy(c => c.price).ToList();
+
             var result = new List<PcBuild>();
             for (int i = 0; i < cpus.Count; i++)
             {
@@ -406,7 +410,8 @@ namespace MestreDoPC.EditorTools
                 foreach (var psu in psus)
                 foreach (var cooler in coolerOptions)
                 {
-                    var b = new PcBuild { motherboard = mb, cpu = cpu, ram = ram, ramQuantity = qty, gpu = gpu, psu = psu, cooler = cooler };
+                    var b = new PcBuild { motherboard = mb, cpu = cpu, ram = ram, ramQuantity = qty, gpu = gpu, psu = psu, cooler = cooler, requiresCase = true };
+                    b.pcCase = cases.FirstOrDefault(c => c.Fits(mb.formFactor));   // o mais barato que serve
                     b.storage.Add(sto);
                     if (CompatibilityChecker.MissingParts(b).Length > 0) continue;
                     if (CompatibilityChecker.Validate(b).HasErrors) continue;

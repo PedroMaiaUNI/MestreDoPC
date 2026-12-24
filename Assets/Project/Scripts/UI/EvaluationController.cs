@@ -43,9 +43,9 @@ namespace MestreDoPC
             }
             else                              // Montagem
             {
-                titleText.text = r.bootable ? "PC montado com sucesso!"
+                titleText.text = r.success ? "PC montado com sucesso!"
                                : r.timedOut ? "O tempo acabou" : "O PC não ligou";
-                outcome = r.bootable ? 1 : -1;
+                outcome = r.success ? 1 : -1;
                 details = BuildAssemblyDetails(r);
             }
 
@@ -93,9 +93,15 @@ namespace MestreDoPC
             sb.AppendLine(Row("PC montado", $"R$ {r.buildPrice:N0}"));
             sb.AppendLine();
 
+            if (!r.success)
+            {
+                sb.AppendLine(r.timedOut ? "Missão falhou: o tempo acabou antes de você ligar o PC."
+                                         : "Missão falhou: o PC não ligou.");
+                sb.AppendLine();
+            }
             sb.AppendLine("<b>Pontuação</b>");
             sb.AppendLine(Row("Compatibilidade", r.compatibilityScore, ScoreCalculator.MaxCompatibility));
-            sb.AppendLine(Row("Requisitos do cliente", r.requirementsScore, ScoreCalculator.MaxRequirements));
+            sb.AppendLine(Row("Pedido do cliente", r.requirementsScore, ScoreCalculator.MaxRequirements));
             sb.AppendLine(Row("Uso do orçamento", r.budgetScore, ScoreCalculator.MaxBudget));
             sb.AppendLine(Row("Tempo", r.timeScore, ScoreCalculator.MaxTime));
             if (r.penalty > 0) sb.AppendLine(Row("Tentativas erradas", $"-{r.penalty}"));
@@ -103,7 +109,7 @@ namespace MestreDoPC
             if (r.unmetRequirements.Count > 0)
             {
                 sb.AppendLine();
-                sb.AppendLine("<b>Requisitos não atendidos</b>");
+                sb.AppendLine("<b>O que o cliente pediu e faltou</b>");
                 foreach (var u in r.unmetRequirements) sb.AppendLine("• " + u);
             }
             if (r.issues.Count > 0)

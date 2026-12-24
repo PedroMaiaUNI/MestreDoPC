@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Linq;
 using System.Text;
 using TMPro;
 using UnityEngine;
@@ -20,11 +21,13 @@ namespace MestreDoPC
             issuesText.text = "";
             if (videoText != null) videoText.text = "";
             BuildManager.Instance.OnBuildChanged += HandleBuildChanged;
+            if (TrayManager.Instance != null) TrayManager.Instance.OnChanged += RefreshIssues;
         }
 
         private void OnDestroy()
         {
             if (BuildManager.Instance != null) BuildManager.Instance.OnBuildChanged -= HandleBuildChanged;
+            if (TrayManager.Instance != null) TrayManager.Instance.OnChanged -= RefreshIssues;
         }
 
         public void ShowMessage(string message)
@@ -44,10 +47,25 @@ namespace MestreDoPC
         private void HandleBuildChanged(PcBuild build, CompatibilityReport report)
         {
             UpdateVideoText(build);
+            RefreshIssues();
+        }
+
+        // Na loja, confere tudo o que foi comprado; na bancada, só o que está instalado.
+        public void RefreshIssues()
+        {
             if (!DifficultyRules.ShowLiveIssues) { issuesText.text = ""; return; }
 
             var sb = new StringBuilder();
-            foreach (var i in report.Issues)
+            var build = BuildManager.Instance.Build;
+            var issues = BuildManager.Instance.Report.Issues;
+            if (WorkshopFlow.InShop)
+            {
+                build = PartFitFilter.CurrentParts();
+                issues = CompatibilityChecker.Validate(build).Issues.Where(i => i.Severity == IssueSeverity.Warning).ToList();
+                foreach (var message in PartFitFilter.OwnedConflicts())
+                    sb.AppendLine($"<color=#FF5555>• {message}</color>");
+            }
+            foreach (var i in issues)
             {
                 string color = i.Severity == IssueSeverity.Error ? "#FF5555" : "#FFD24D";
                 sb.AppendLine($"<color={color}>• {i.Message}</color>");

@@ -7,6 +7,10 @@ namespace MestreDoPC
         private const int BaseSystemDrawWatts = 80;   // placa, RAM, discos, fans
         private const float PsuSafetyMargin = 1.25f;
 
+        // Consumo estimado do PC, em watts.
+        public static int RequiredWatts(PcBuild b)
+            => BaseSystemDrawWatts + (b.cpu != null ? b.cpu.tdp : 0) + (b.gpu != null ? b.gpu.tdp : 0);
+
         // Só valida o que já foi escolhido, então dá para chamar a cada compra.
         public static CompatibilityReport Validate(PcBuild b)
         {
@@ -15,6 +19,10 @@ namespace MestreDoPC
             if (b.motherboard != null && b.cpu != null && b.motherboard.socket != b.cpu.socket)
                 report.Add(IssueSeverity.Error,
                     $"O socket da CPU ({b.cpu.socket}) não é compatível com a placa-mãe ({b.motherboard.socket}).");
+
+            if (b.motherboard != null && b.pcCase != null && !b.pcCase.Fits(b.motherboard.formFactor))
+                report.Add(IssueSeverity.Error,
+                    $"A placa-mãe ({b.motherboard.formFactor}) não cabe no gabinete {b.pcCase.DisplayName}.");
 
             if (b.motherboard != null && b.ram != null)
             {
@@ -38,9 +46,7 @@ namespace MestreDoPC
 
             if (b.psu != null)
             {
-                int required = BaseSystemDrawWatts
-                             + (b.cpu != null ? b.cpu.tdp : 0)
-                             + (b.gpu != null ? b.gpu.tdp : 0);
+                int required = RequiredWatts(b);
 
                 if (b.psu.wattage < required)
                     report.Add(IssueSeverity.Error,
@@ -56,6 +62,7 @@ namespace MestreDoPC
         public static string[] MissingParts(PcBuild b)
         {
             var missing = new System.Collections.Generic.List<string>();
+            if (b.requiresCase && b.pcCase == null) missing.Add("Gabinete");
             if (b.motherboard == null) missing.Add("Placa-mãe");
             if (b.cpu == null) missing.Add("CPU");
             if (b.ram == null) missing.Add("Memória RAM");

@@ -16,6 +16,7 @@ namespace MestreDoPC
             var gpus = db.GetAll<GpuDataSO>().ToList();
             var psus = db.GetAll<PsuDataSO>().ToList();
             var coolers = db.GetAll<CoolerDataSO>().ToList();
+            var cases = db.GetAll<CaseDataSO>().ToList();
 
             var found = new List<(PcBuild build, int score)>();
             var seen = new HashSet<string>();
@@ -24,7 +25,7 @@ namespace MestreDoPC
             {
                 if (i >= minAttempts && found.Count >= wanted) break;
 
-                var b = RandomBuild(cpus, mobos, rams, storages, gpus, psus, coolers);
+                var b = RandomBuild(cpus, mobos, rams, storages, gpus, psus, coolers, cases);
                 if (b == null || b.TotalPrice > mission.budget) continue;
                 if (!seen.Add(Key(b))) continue; // não repete a mesma montagem
 
@@ -47,6 +48,7 @@ namespace MestreDoPC
         {
             var list = new List<string>
             {
+                $"Gabinete: {b.pcCase.DisplayName}",
                 $"Placa-mãe: {b.motherboard.DisplayName}",
                 $"CPU: {b.cpu.DisplayName}",
                 $"Memória: {(b.ramQuantity > 1 ? b.ramQuantity + "× " : "")}{b.ram.DisplayName}"
@@ -61,7 +63,8 @@ namespace MestreDoPC
 
         private static PcBuild RandomBuild(List<CpuDataSO> cpus, List<MotherboardDataSO> mobos, List<RamDataSO> rams,
                                            List<StorageDataSO> storages, List<GpuDataSO> gpus,
-                                           List<PsuDataSO> psus, List<CoolerDataSO> coolers)
+                                           List<PsuDataSO> psus, List<CoolerDataSO> coolers,
+                                           List<CaseDataSO> cases)
         {
             var cpu = Pick(cpus);
             if (cpu == null) return null;
@@ -76,13 +79,15 @@ namespace MestreDoPC
             var cooler = Pick(coolerOptions);
             var storage = Pick(storages);
             var psu = Pick(psus);
-            if (ram == null || cooler == null || storage == null || psu == null) return null;
+            var pcCase = Pick(cases.Where(c => c.Fits(mb.formFactor)).ToList());
+            if (pcCase == null || ram == null || cooler == null || storage == null || psu == null) return null;
 
             var b = new PcBuild
             {
                 motherboard = mb, cpu = cpu, ram = ram,
                 ramQuantity = Random.Range(1, mb.ramSlots + 1),
-                psu = psu, cooler = cooler
+                psu = psu, cooler = cooler,
+                pcCase = pcCase, requiresCase = true
             };
             b.storage.Add(storage);
 
@@ -95,6 +100,6 @@ namespace MestreDoPC
 
         private static string Key(PcBuild b)
             => $"{b.motherboard.id}|{b.cpu.id}|{b.ram.id}x{b.ramQuantity}|" +
-               $"{string.Join(",", b.storage.Select(s => s.id))}|{(b.gpu != null ? b.gpu.id : "-")}|{b.psu.id}|{b.cooler.id}";
+               $"{string.Join(",", b.storage.Select(s => s.id))}|{(b.gpu != null ? b.gpu.id : "-")}|{b.psu.id}|{b.cooler.id}|{b.pcCase.id}";
     }
 }

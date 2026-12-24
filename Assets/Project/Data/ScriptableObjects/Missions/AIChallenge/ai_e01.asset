@@ -14,15 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: ai_e01
   title: Duelo de estreia
-  clientBrief: "Seu primeiro duelo! A IA Amadora vai montar um PC b\xE1sico para
-    estudos. Mostre que voc\xEA \xE9 mais r\xE1pido e mais esperto.\n\nRequisitos:
-    RAM m\xEDn. 8 GB | armazenamento m\xEDn. 240 GB | CPU com 4+ n\xFAcleos. Or\xE7amento:
-    R$ 2,800. Tempo: 12:00."
+  clientBrief: "Seu primeiro duelo! A IA Amadora vai montar um PC b\xE1sico para estudos. Mostre que voc\xEA \xE9 mais r\xE1pido e mais esperto.\n\nRequisitos: RAM m\xEDn. 8 GB | armazenamento m\xEDn. 240 GB | CPU com 4+ n\xFAcleos. Or\xE7amento: R$ 3.000. Tempo: 12:00."
   mode: 1
   difficulty: 0
-  budget: 2800
+  budget: 3000
   timeLimitSeconds: 720
   minRamGB: 8
   minStorageGB: 240
   minCores: 4
   minGpuVramGB: 0
+  purpose: 1
+  preferences: 00000000

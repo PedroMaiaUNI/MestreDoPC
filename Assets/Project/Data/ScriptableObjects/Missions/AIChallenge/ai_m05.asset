@@ -14,15 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: ai_m05
   title: "Cria\xE7\xE3o 3D iniciante"
-  clientBrief: "Quem monta o melhor PC de entrada para modelagem 3D? Muita mem\xF3ria
-    e um pouco de v\xEDdeo.\n\nRequisitos: RAM m\xEDn. 32 GB | armazenamento m\xEDn.
-    500 GB | CPU com 6+ n\xFAcleos | GPU com 4+ GB de VRAM. Or\xE7amento: R$ 4,400.
-    Tempo: 8:00."
+  clientBrief: "Quem monta o melhor PC de entrada para modelagem 3D? Muita mem\xF3ria e um pouco de v\xEDdeo.\n\nRequisitos: RAM m\xEDn. 32 GB | armazenamento m\xEDn. 500 GB | CPU com 6+ n\xFAcleos | GPU com 4+ GB de VRAM. Or\xE7amento: R$ 4.600. Tempo: 8:00."
   mode: 1
   difficulty: 1
-  budget: 4400
+  budget: 4600
   timeLimitSeconds: 480
   minRamGB: 32
   minStorageGB: 500
   minCores: 6
   minGpuVramGB: 4
+  purpose: 3
+  preferences: 01000000

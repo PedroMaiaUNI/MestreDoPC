@@ -34,15 +34,22 @@ namespace MestreDoPC
             int warnings = report.Issues.Count(i => i.Severity == IssueSeverity.Warning);
             r.compatibilityScore = Mathf.Max(0, MaxCompatibility - warnings * 50);
 
-            // Requisitos do cliente: proporção atendida.
+            r.success = true;
+
+            // Pedido do cliente: requisitos técnicos valem 2/3; finalidade e preferências, 1/3.
             var reqs = CheckRequirements(m, b);
             int ok = reqs.Count(x => x.ok);
-            r.requirementsScore = reqs.Count == 0 ? MaxRequirements
-                                                  : Mathf.RoundToInt(MaxRequirements * (float)ok / reqs.Count);
+            var wishes = ClientWishes.Check(m, b);
+            float reqShare = reqs.Count == 0 ? 1f : (float)ok / reqs.Count;
+            float wishShare = (float)wishes.Count(x => x.ok) / wishes.Count;
+            r.requirementsScore = Mathf.RoundToInt(MaxRequirements * (reqShare * 2f + wishShare) / 3f);
+            foreach (var x in wishes) if (!x.ok) r.unmetRequirements.Add(x.label);
             foreach (var x in reqs) if (!x.ok) r.unmetRequirements.Add(x.label);
 
             // Orçamento: premia usar bem a verba e não desperdiçar peças compradas e não instaladas.
-            float usage = m.budget > 0 ? Mathf.Clamp01((float)b.TotalPrice / m.budget) : 1f;
+            // Cliente que pediu economia não perde pontos por sobrar dinheiro.
+            bool economy = m.preferences.Contains(ClientPreference.Economy);
+            float usage = m.budget > 0 && !economy ? Mathf.Clamp01((float)b.TotalPrice / m.budget) : 1f;
             float efficiency = spent > 0 ? Mathf.Clamp01((float)b.TotalPrice / spent) : 1f;
             r.budgetScore = Mathf.RoundToInt(MaxBudget * usage * efficiency);
 

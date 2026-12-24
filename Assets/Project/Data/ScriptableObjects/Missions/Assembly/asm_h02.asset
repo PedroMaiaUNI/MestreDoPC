@@ -14,15 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: asm_h02
   title: "Gamer 1440p sem concess\xF5es"
-  clientBrief: "Bruno, jogador competitivo: \"Jogo em 1440p com texturas no m\xE1ximo.
-    Quero 12 GB de VRAM e nenhum gargalo.\"\n\nRequisitos: RAM m\xEDn. 32 GB | armazenamento
-    m\xEDn. 1 TB | CPU com 6+ n\xFAcleos | GPU com 12+ GB de VRAM. Or\xE7amento:
-    R$ 6,800. Tempo: 5:00."
+  clientBrief: "Bruno, jogador competitivo: \"Jogo em 1440p com texturas no m\xE1ximo. Quero 12 GB de VRAM e nenhum gargalo.\"\n\nRequisitos: RAM m\xEDn. 32 GB | armazenamento m\xEDn. 1 TB | CPU com 6+ n\xFAcleos | GPU com 12+ GB de VRAM. Or\xE7amento: R$ 7.000. Tempo: 5:00."
   mode: 0
   difficulty: 2
-  budget: 6800
+  budget: 7000
   timeLimitSeconds: 300
   minRamGB: 32
   minStorageGB: 1000
   minCores: 6
   minGpuVramGB: 12
+  purpose: 2
+  preferences: 03000000

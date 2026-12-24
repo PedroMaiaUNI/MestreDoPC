@@ -14,15 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: asm_h05
   title: "Or\xE7amento extremo"
-  clientBrief: "Mariana, ca\xE7adora de pechinchas: \"Quero 12 GB de VRAM e 32 GB
-    de RAM gastando o m\xEDnimo poss\xEDvel. Cada real conta.\"\n\nRequisitos: RAM
-    m\xEDn. 32 GB | armazenamento m\xEDn. 1 TB | CPU com 8+ n\xFAcleos | GPU com
-    12+ GB de VRAM. Or\xE7amento: R$ 6,700. Tempo: 4:00."
+  clientBrief: "Mariana, ca\xE7adora de pechinchas: \"Quero 12 GB de VRAM e 32 GB de RAM gastando o m\xEDnimo poss\xEDvel. Cada real conta.\"\n\nRequisitos: RAM m\xEDn. 32 GB | armazenamento m\xEDn. 1 TB | CPU com 8+ n\xFAcleos | GPU com 12+ GB de VRAM. Or\xE7amento: R$ 6.900. Tempo: 4:00."
   mode: 0
   difficulty: 2
-  budget: 6700
+  budget: 6900
   timeLimitSeconds: 240
   minRamGB: 32
   minStorageGB: 1000
   minCores: 8
   minGpuVramGB: 12
+  purpose: 3
+  preferences: 01000000

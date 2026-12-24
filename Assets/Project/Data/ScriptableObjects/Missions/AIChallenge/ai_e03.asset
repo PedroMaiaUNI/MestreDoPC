@@ -14,15 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: ai_e03
   title: "Caf\xE9-internet"
-  clientBrief: "O caf\xE9-internet precisa de uma m\xE1quina com v\xEDdeo dedicado
-    para jogos leves. Quem entrega a melhor op\xE7\xE3o?\n\nRequisitos: RAM m\xEDn.
-    16 GB | armazenamento m\xEDn. 500 GB | CPU com 4+ n\xFAcleos | GPU com 4+ GB
-    de VRAM. Or\xE7amento: R$ 3,400. Tempo: 11:00."
+  clientBrief: "O caf\xE9-internet precisa de uma m\xE1quina com v\xEDdeo dedicado para jogos leves. Quem entrega a melhor op\xE7\xE3o?\n\nRequisitos: RAM m\xEDn. 16 GB | armazenamento m\xEDn. 500 GB | CPU com 4+ n\xFAcleos | GPU com 4+ GB de VRAM. Or\xE7amento: R$ 3.600. Tempo: 11:00."
   mode: 1
   difficulty: 0
-  budget: 3400
+  budget: 3600
   timeLimitSeconds: 660
   minRamGB: 16
   minStorageGB: 500
   minCores: 4
   minGpuVramGB: 4
+  purpose: 2
+  preferences: 02000000

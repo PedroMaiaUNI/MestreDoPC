@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace MestreDoPC
@@ -20,6 +21,10 @@ namespace MestreDoPC
         public abstract ComponentCategory Category { get; }
         public string DisplayName => $"{brand} {model}";
         public virtual string SpecsSummary => string.Empty;
+
+        // Ficha técnica do Manual: pares "rótulo, valor", na ordem em que aparecem.
+        public abstract IEnumerable<(string label, string value)> SpecSheet();
+
 
         private void OnValidate()
         {

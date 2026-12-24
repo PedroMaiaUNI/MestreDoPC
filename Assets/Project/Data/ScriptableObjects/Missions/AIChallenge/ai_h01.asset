@@ -14,15 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: ai_h01
   title: Final do campeonato
-  clientBrief: "A IA Mestre nunca perdeu uma final. Uma workstation de 64 GB com
-    GPU de 12 GB decide o t\xEDtulo.\n\nRequisitos: RAM m\xEDn. 64 GB | armazenamento
-    m\xEDn. 1 TB | CPU com 8+ n\xFAcleos | GPU com 12+ GB de VRAM. Or\xE7amento:
-    R$ 8,800. Tempo: 5:30."
+  clientBrief: "A IA Mestre nunca perdeu uma final. Uma workstation de 64 GB com GPU de 12 GB decide o t\xEDtulo.\n\nRequisitos: RAM m\xEDn. 64 GB | armazenamento m\xEDn. 1 TB | CPU com 8+ n\xFAcleos | GPU com 12+ GB de VRAM. Or\xE7amento: R$ 9.000. Tempo: 5:30."
   mode: 1
   difficulty: 2
-  budget: 8800
+  budget: 9000
   timeLimitSeconds: 330
   minRamGB: 64
   minStorageGB: 1000
   minCores: 8
   minGpuVramGB: 12
+  purpose: 3
+  preferences: 03000000

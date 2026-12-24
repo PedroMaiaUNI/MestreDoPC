@@ -14,15 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: ai_e02
   title: "Desafio da vizinhan\xE7a"
-  clientBrief: "A vizinhan\xE7a apostou: quem monta o melhor PC para a fam\xEDlia
-    toda, voc\xEA ou a IA? Mem\xF3ria de sobra e espa\xE7o para as fotos.\n\nRequisitos:
-    RAM m\xEDn. 16 GB | armazenamento m\xEDn. 500 GB | CPU com 4+ n\xFAcleos. Or\xE7amento:
-    R$ 3,000. Tempo: 11:00."
+  clientBrief: "A vizinhan\xE7a apostou: quem monta o melhor PC para a fam\xEDlia toda, voc\xEA ou a IA? Mem\xF3ria de sobra e espa\xE7o para as fotos.\n\nRequisitos: RAM m\xEDn. 16 GB | armazenamento m\xEDn. 500 GB | CPU com 4+ n\xFAcleos. Or\xE7amento: R$ 3.200. Tempo: 11:00."
   mode: 1
   difficulty: 0
-  budget: 3000
+  budget: 3200
   timeLimitSeconds: 660
   minRamGB: 16
   minStorageGB: 500
   minCores: 4
   minGpuVramGB: 0
+  purpose: 0
+  preferences: 01000000

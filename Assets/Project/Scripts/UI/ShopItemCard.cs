@@ -13,6 +13,9 @@ namespace MestreDoPC
         [SerializeField] private TMP_Text specsText;
         [SerializeField] private TMP_Text priceText;
         [SerializeField] private Button buyButton;
+        [SerializeField] private TMP_Text descriptionText;   // explicação da peça (níveis com ajuda)
+        [SerializeField] private LayoutElement layout;
+        [SerializeField] private float heightWithDescription = 178f;
 
         public ComponentDataSO Data { get; private set; }
 
@@ -22,6 +25,14 @@ namespace MestreDoPC
             nameText.text = data.DisplayName;
             specsText.text = data.SpecsSummary;
             priceText.text = $"R$ {data.price:N0}";
+
+            bool explain = DifficultyRules.ShowPartExplanations && !string.IsNullOrEmpty(data.description);
+            descriptionText.gameObject.SetActive(explain);
+            if (explain)
+            {
+                descriptionText.text = data.description;
+                layout.minHeight = layout.preferredHeight = heightWithDescription;
+            }
 
             if (data.icon != null)
             {

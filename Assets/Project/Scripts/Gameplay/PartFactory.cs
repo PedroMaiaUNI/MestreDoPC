@@ -54,6 +54,9 @@ namespace MestreDoPC
             badge.GetComponent<Renderer>().material.color = new Color(0.25f, 0.9f, 1f);
         }
 
+        // Gabinete aberto e deitado na bancada, embaixo das outras peças.
+        public static readonly Vector3 OpenCaseScale = new Vector3(3.1f, 0.03f, 1.1f);
+
         public static readonly Vector3 NvmeScale = new Vector3(0.24f, 0.03f, 0.08f);
 
         private static Vector3 ScaleOf(ComponentCategory c) => c switch
@@ -65,6 +68,7 @@ namespace MestreDoPC
             ComponentCategory.Gpu         => new Vector3(0.8f, 0.1f, 0.25f),
             ComponentCategory.Psu         => new Vector3(0.5f, 0.3f, 0.4f),
             ComponentCategory.Cooler      => new Vector3(0.3f, 0.05f, 0.3f), // cilindro: altura = 2 × scale.y
+            ComponentCategory.Case        => new Vector3(0.45f, 0.4f, 0.35f), // fechado, na bandeja
             _                             => Vector3.one * 0.2f
         };
 
@@ -77,6 +81,7 @@ namespace MestreDoPC
             ComponentCategory.Gpu         => new Color(0.75f, 0.15f, 0.55f),
             ComponentCategory.Psu         => new Color(0.15f, 0.15f, 0.15f),
             ComponentCategory.Cooler      => new Color(0.20f, 0.80f, 0.85f),
+            ComponentCategory.Case        => new Color(0.32f, 0.35f, 0.42f),
             _                             => Color.white
         };
     }

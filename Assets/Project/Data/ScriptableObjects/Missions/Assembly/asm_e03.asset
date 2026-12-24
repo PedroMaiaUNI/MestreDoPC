@@ -14,15 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: asm_e03
   title: Acervo da biblioteca
-  clientBrief: "Dona Rita, bibliotec\xE1ria: \"Estamos digitalizando livros antigos.
-    O PC fica ligado o dia todo e o espa\xE7o para guardar tudo \xE9 a prioridade.\"\n\nRequisitos:
-    RAM m\xEDn. 8 GB | armazenamento m\xEDn. 1 TB | CPU com 4+ n\xFAcleos. Or\xE7amento:
-    R$ 2,400. Tempo: 15:00."
+  clientBrief: "Dona Rita, bibliotec\xE1ria: \"Estamos digitalizando livros antigos. O PC fica ligado o dia todo e o espa\xE7o para guardar tudo \xE9 a prioridade.\"\n\nRequisitos: RAM m\xEDn. 8 GB | armazenamento m\xEDn. 1 TB | CPU com 4+ n\xFAcleos. Or\xE7amento: R$ 2.600. Tempo: 15:00."
   mode: 0
   difficulty: 0
-  budget: 2400
+  budget: 2600
   timeLimitSeconds: 900
   minRamGB: 8
   minStorageGB: 1000
   minCores: 4
   minGpuVramGB: 0
+  purpose: 1
+  preferences: 02000000

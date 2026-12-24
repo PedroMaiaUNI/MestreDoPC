@@ -58,6 +58,7 @@ namespace MestreDoPC
                     case GpuDataSO g:         build.gpu = g; break;
                     case PsuDataSO u:         build.psu = u; break;
                     case CoolerDataSO k:      build.cooler = k; break;
+                    case CaseDataSO a:        build.pcCase = a; break;
                 }
             }
 

@@ -14,15 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: ai_m03
   title: "Disputa de edi\xE7\xE3o"
-  clientBrief: "A IA T\xE9cnica garante que edita v\xEDdeo em qualquer PC. Prove
-    que o seu \xE9 melhor, com 32 GB de RAM e 8 n\xFAcleos.\n\nRequisitos: RAM m\xEDn.
-    32 GB | armazenamento m\xEDn. 1 TB | CPU com 8+ n\xFAcleos. Or\xE7amento: R$
-    4,500. Tempo: 7:30."
+  clientBrief: "A IA T\xE9cnica garante que edita v\xEDdeo em qualquer PC. Prove que o seu \xE9 melhor, com 32 GB de RAM e 8 n\xFAcleos.\n\nRequisitos: RAM m\xEDn. 32 GB | armazenamento m\xEDn. 1 TB | CPU com 8+ n\xFAcleos. Or\xE7amento: R$ 4.700. Tempo: 7:30."
   mode: 1
   difficulty: 1
-  budget: 4500
+  budget: 4700
   timeLimitSeconds: 450
   minRamGB: 32
   minStorageGB: 1000
   minCores: 8
   minGpuVramGB: 0
+  purpose: 3
+  preferences: 02000000

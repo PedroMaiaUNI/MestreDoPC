@@ -263,7 +263,7 @@ namespace MestreDoPC
             {
                 missionId = Case.id, missionTitle = Case.title,
                 mode = GameMode.Maintenance, difficulty = Case.difficulty,
-                bootable = bootable, timedOut = timedOut,
+                success = success, bootable = bootable, timedOut = timedOut,
                 budget = Case.budget, spent = spent, buildPrice = build.TotalPrice, elapsedSeconds = Elapsed
             };
 
@@ -308,7 +308,8 @@ namespace MestreDoPC
             MissionSession.LastResult = r;
             AudioManager.Play(success ? Sfx.ServiceDone : Sfx.PowerFail);
 
-            if (SaveManager.Instance != null && r.Total > 0)
+            // Serviço incompleto não vira recorde nem conta como caso concluído.
+            if (SaveManager.Instance != null && success)
             {
                 r.isNewRecord = SaveManager.Instance.AddRecord(new RecordEntry
                 {

@@ -14,15 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: asm_m02
   title: Streamer iniciante
-  clientBrief: "Duda, streamer: \"Vou jogar e transmitir ao vivo ao mesmo tempo,
-    e ainda guardar as grava\xE7\xF5es. Preciso de processador, v\xEDdeo e espa\xE7o.\"\n\nRequisitos:
-    RAM m\xEDn. 16 GB | armazenamento m\xEDn. 1 TB | CPU com 6+ n\xFAcleos | GPU
-    com 8+ GB de VRAM. Or\xE7amento: R$ 4,600. Tempo: 8:00."
+  clientBrief: "Duda, streamer: \"Vou jogar e transmitir ao vivo ao mesmo tempo, e ainda guardar as grava\xE7\xF5es. Preciso de processador, v\xEDdeo e espa\xE7o.\"\n\nRequisitos: RAM m\xEDn. 16 GB | armazenamento m\xEDn. 1 TB | CPU com 6+ n\xFAcleos | GPU com 8+ GB de VRAM. Or\xE7amento: R$ 4.800. Tempo: 8:00."
   mode: 0
   difficulty: 1
-  budget: 4600
+  budget: 4800
   timeLimitSeconds: 480
   minRamGB: 16
   minStorageGB: 1000
   minCores: 6
   minGpuVramGB: 8
+  purpose: 2
+  preferences: 01000000

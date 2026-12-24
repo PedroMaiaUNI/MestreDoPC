@@ -14,15 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: ai_m04
   title: Final regional de eSports
-  clientBrief: "Final regional! O PC precisa de 8 n\xFAcleos, placa de v\xEDdeo com
-    8 GB e boa quantidade de mem\xF3ria.\n\nRequisitos: RAM m\xEDn. 16 GB | armazenamento
-    m\xEDn. 500 GB | CPU com 8+ n\xFAcleos | GPU com 8+ GB de VRAM. Or\xE7amento:
-    R$ 4,600. Tempo: 7:30."
+  clientBrief: "Final regional! O PC precisa de 8 n\xFAcleos, placa de v\xEDdeo com 8 GB e boa quantidade de mem\xF3ria.\n\nRequisitos: RAM m\xEDn. 16 GB | armazenamento m\xEDn. 500 GB | CPU com 8+ n\xFAcleos | GPU com 8+ GB de VRAM. Or\xE7amento: R$ 4.800. Tempo: 7:30."
   mode: 1
   difficulty: 1
-  budget: 4600
+  budget: 4800
   timeLimitSeconds: 450
   minRamGB: 16
   minStorageGB: 500
   minCores: 8
   minGpuVramGB: 8
+  purpose: 2
+  preferences: 02000000

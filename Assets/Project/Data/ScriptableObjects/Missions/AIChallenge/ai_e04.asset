@@ -14,14 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: ai_e04
   title: "Or\xE7amento apertado"
-  clientBrief: "Cada real conta! A IA Amadora vai tentar te passar a perna com pouco
-    dinheiro. Oito gigas de RAM bastam.\n\nRequisitos: RAM m\xEDn. 8 GB | armazenamento
-    m\xEDn. 500 GB | CPU com 4+ n\xFAcleos. Or\xE7amento: R$ 2,500. Tempo: 10:00."
+  clientBrief: "Cada real conta! A IA Amadora vai tentar te passar a perna com pouco dinheiro. Oito gigas de RAM bastam.\n\nRequisitos: RAM m\xEDn. 8 GB | armazenamento m\xEDn. 500 GB | CPU com 4+ n\xFAcleos. Or\xE7amento: R$ 2.700. Tempo: 10:00."
   mode: 1
   difficulty: 0
-  budget: 2500
+  budget: 2700
   timeLimitSeconds: 600
   minRamGB: 8
   minStorageGB: 500
   minCores: 4
   minGpuVramGB: 0
+  purpose: 0
+  preferences: 00000000

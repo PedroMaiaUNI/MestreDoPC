@@ -9,6 +9,12 @@ namespace MestreDoPC
         public PcBuild Build { get; private set; } = new PcBuild();
         public CompatibilityReport Report { get; private set; } = new CompatibilityReport();
         public int WrongAttempts { get; private set; }   // usado na pontuação (Etapa 7)
+        // A Manutenção (sem WorkshopFlow) trabalha com o PC aberto na bancada, sem gabinete.
+        public static bool UsesCase => WorkshopFlow.Instance != null;
+
+        private void Start() => Build.requiresCase = UsesCase;
+
+        public void AddWrongAttempt() => WrongAttempts++;
 
         public event Action<PcBuild, CompatibilityReport> OnBuildChanged;
         public event Action<PartView> OnPartRemoved;
@@ -22,6 +28,9 @@ namespace MestreDoPC
 
             if (slot.Installed != null)
             { reason = "Esse slot já está ocupado."; return false; }
+
+            if (UsesCase && slot.category != ComponentCategory.Case && !HasInstalled<CaseDataSO>())
+            { reason = "Instale o gabinete primeiro."; return false; }
 
             if (slot.RequiresMotherboardFor(part) && !HasInstalled<MotherboardDataSO>())
             { reason = "Instale a placa-mãe primeiro."; return false; }
@@ -52,9 +61,18 @@ namespace MestreDoPC
             int errAfter = Report.Issues.Count(i => i.Severity == IssueSeverity.Error);
             int warnAfter = Report.Issues.Count(i => i.Severity == IssueSeverity.Warning);
 
+            if (errAfter > errBefore) WrongAttempts++;
+
+            // Nível difícil: sem ajuda. O erro conta na nota, mas o jogo não avisa.
+            if (!DifficultyRules.ShowInstallFeedback)
+            {
+                message = "Peça instalada.";
+                AudioManager.Play(Sfx.Snap);
+                return true;
+            }
+
             if (errAfter > errBefore)
             {
-                WrongAttempts++;
                 part.SetFeedback(PartFeedback.Error);
                 message = "Instalada, mas há uma incompatibilidade!";
                 AudioManager.Play(Sfx.Error);
@@ -83,6 +101,10 @@ namespace MestreDoPC
             slot.Place(part);
             Rebuild();
         }
+
+        // O gabinete fica embaixo de tudo: só sai quando estiver vazio.
+        public bool CanRemove(PartView part)
+            => !(part.Data is CaseDataSO) || PartSlot.All.All(s => s.Installed == null || s.Installed == part);
 
         public void Remove(PartView part)
         {
@@ -113,7 +135,7 @@ namespace MestreDoPC
 
         private void Rebuild()
         {
-            var b = new PcBuild();
+            var b = new PcBuild { requiresCase = UsesCase };
             int ramCount = 0;
 
             foreach (var s in PartSlot.All)
@@ -128,6 +150,7 @@ namespace MestreDoPC
                     case GpuDataSO g:         b.gpu = g; break;
                     case PsuDataSO p:         b.psu = p; break;
                     case CoolerDataSO co:     b.cooler = co; break;
+                    case CaseDataSO ca:       b.pcCase = ca; break;
                 }
             }
             b.ramQuantity = Mathf.Max(1, ramCount);

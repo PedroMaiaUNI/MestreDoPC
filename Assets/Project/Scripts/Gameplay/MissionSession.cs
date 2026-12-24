@@ -43,7 +43,7 @@ namespace MestreDoPC
 
         private void Update()
         {
-            if (Finished) return;
+            if (Finished || WorkshopFlow.InBriefing) return;   // o relógio só corre depois de aceitar a encomenda
             Elapsed += Time.deltaTime;
             if (Mission.timeLimitSeconds > 0 && Elapsed >= Mission.timeLimitSeconds) Finish(true);
         }
@@ -53,7 +53,8 @@ namespace MestreDoPC
             if (Finished) return;
 
             var missing = CompatibilityChecker.MissingParts(BuildManager.Instance.Build);
-            if (missing.Length > 0)
+            // No inicial o jogo avisa o que falta; nos outros níveis o PC não liga e a missão falha.
+            if (missing.Length > 0 && DifficultyRules.BlockIncompleteBoot)
             {
                 AudioManager.Play(Sfx.Error);
                 if (WorkshopHUD.Instance != null)
@@ -71,10 +72,11 @@ namespace MestreDoPC
                 Mission, BuildManager.Instance.Build, BuildManager.Instance.Report,
                 BudgetManager.Instance.Spent, Elapsed, BuildManager.Instance.WrongAttempts);
             LastResult.timedOut = timedOut;
+            if (timedOut) LastResult.Fail();   // tempo esgotado é sempre falha, mesmo com o PC completo
             OnResultReady?.Invoke(LastResult);
-            AudioManager.Play(LastResult.bootable ? Sfx.PowerOn : Sfx.PowerFail);
+            AudioManager.Play(LastResult.success ? Sfx.PowerOn : Sfx.PowerFail);
 
-            if (SaveManager.Instance != null && LastResult.Total > 0)
+            if (SaveManager.Instance != null && LastResult.success)
             {
                 LastResult.isNewRecord = SaveManager.Instance.AddRecord(new RecordEntry
                 {

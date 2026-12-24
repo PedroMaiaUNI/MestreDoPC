@@ -20,6 +20,7 @@ namespace MestreDoPC
         public PartView Installed { get; private set; }
 
         private GameObject hologram;       // slot principal (no armazenamento: o M.2)
+        private Vector3 closedScale;
         private GameObject sataHologram;   // só existe se sataSnapPoint estiver preenchido
 
         private void OnEnable() => all.Add(this);
@@ -30,6 +31,7 @@ namespace MestreDoPC
             if (snapPoint == null) snapPoint = transform;
 
             hologram = MakeHologram(snapPoint);
+            if (category == ComponentCategory.Case) hologram.transform.localScale = PartFactory.OpenCaseScale;
             if (category == ComponentCategory.Storage && sataSnapPoint != null)
             {
                 hologram.transform.localScale = PartFactory.NvmeScale;   // o M.2 é menor que a baia
@@ -77,6 +79,13 @@ namespace MestreDoPC
             part.CurrentSlot = this;
             part.InstallCount++;
 
+            // Placeholder do gabinete: caixa na bandeja, bandeja aberta quando instalado.
+            if (category == ComponentCategory.Case && part.Data.prefab == null)
+            {
+                closedScale = part.transform.localScale;
+                part.transform.localScale = PartFactory.OpenCaseScale;
+            }
+
             var t = SnapFor(part);
             part.transform.SetPositionAndRotation(t.position, t.rotation);
 
@@ -87,6 +96,8 @@ namespace MestreDoPC
         public void Clear()
         {
             if (Installed == null) return;
+            if (category == ComponentCategory.Case && Installed.Data.prefab == null)
+                Installed.transform.localScale = closedScale;
             Installed.CurrentSlot = null;
             Installed = null;
         }

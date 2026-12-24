@@ -11,6 +11,7 @@ namespace MestreDoPC
             ComponentCategory.Gpu         => "GPU",
             ComponentCategory.Psu         => "Fonte",
             ComponentCategory.Cooler      => "Cooler",
+            ComponentCategory.Case        => "Gabinete",
             _                             => c.ToString()
         };
 
@@ -23,6 +24,7 @@ namespace MestreDoPC
             ComponentCategory.Gpu         => "GPU",
             ComponentCategory.Psu         => "PSU",
             ComponentCategory.Cooler      => "COOL",
+            ComponentCategory.Case        => "GAB",
             _                             => "?"
         };
     }

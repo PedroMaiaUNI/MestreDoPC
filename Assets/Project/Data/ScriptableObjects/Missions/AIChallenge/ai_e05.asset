@@ -14,14 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: ai_e05
   title: Amistoso de bancada
-  clientBrief: "Um amistoso entre t\xE9cnicos: PC de uso geral com 6 n\xFAcleos e
-    um HD grande para guardar tudo.\n\nRequisitos: RAM m\xEDn. 16 GB | armazenamento
-    m\xEDn. 1 TB | CPU com 6+ n\xFAcleos. Or\xE7amento: R$ 3,000. Tempo: 12:00."
+  clientBrief: "Um amistoso entre t\xE9cnicos: PC de uso geral com 6 n\xFAcleos e um HD grande para guardar tudo.\n\nRequisitos: RAM m\xEDn. 16 GB | armazenamento m\xEDn. 1 TB | CPU com 6+ n\xFAcleos. Or\xE7amento: R$ 3.200. Tempo: 12:00."
   mode: 1
   difficulty: 0
-  budget: 3000
+  budget: 3200
   timeLimitSeconds: 720
   minRamGB: 16
   minStorageGB: 1000
   minCores: 6
   minGpuVramGB: 0
+  purpose: 0
+  preferences: 01000000

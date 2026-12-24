@@ -14,15 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: asm_m05
   title: "Laborat\xF3rio de redes em casa"
-  clientBrief: "Tiago, estudante de redes: \"Quero rodar v\xE1rios roteadores virtuais
-    ao mesmo tempo para estudar. Mem\xF3ria e n\xFAcleos s\xE3o tudo.\"\n\nRequisitos:
-    RAM m\xEDn. 32 GB | armazenamento m\xEDn. 1 TB | CPU com 8+ n\xFAcleos. Or\xE7amento:
-    R$ 4,600. Tempo: 7:00."
+  clientBrief: "Tiago, estudante de redes: \"Quero rodar v\xE1rios roteadores virtuais ao mesmo tempo para estudar. Mem\xF3ria e n\xFAcleos s\xE3o tudo.\"\n\nRequisitos: RAM m\xEDn. 32 GB | armazenamento m\xEDn. 1 TB | CPU com 8+ n\xFAcleos. Or\xE7amento: R$ 4.800. Tempo: 7:00."
   mode: 0
   difficulty: 1
-  budget: 4600
+  budget: 4800
   timeLimitSeconds: 420
   minRamGB: 32
   minStorageGB: 1000
   minCores: 8
   minGpuVramGB: 0
+  purpose: 1
+  preferences: 01000000

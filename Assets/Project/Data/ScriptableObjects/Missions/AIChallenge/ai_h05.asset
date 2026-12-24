@@ -14,15 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: ai_h05
   title: Mestre dos mestres
-  clientBrief: "A prova final: 64 GB de RAM, 2 TB, 12 n\xFAcleos e 12 GB de VRAM
-    dentro do or\xE7amento. Nada de erros.\n\nRequisitos: RAM m\xEDn. 64 GB | armazenamento
-    m\xEDn. 2 TB | CPU com 12+ n\xFAcleos | GPU com 12+ GB de VRAM. Or\xE7amento:
-    R$ 9,200. Tempo: 5:30."
+  clientBrief: "A prova final: 64 GB de RAM, 2 TB, 12 n\xFAcleos e 12 GB de VRAM dentro do or\xE7amento. Nada de erros.\n\nRequisitos: RAM m\xEDn. 64 GB | armazenamento m\xEDn. 2 TB | CPU com 12+ n\xFAcleos | GPU com 12+ GB de VRAM. Or\xE7amento: R$ 9.400. Tempo: 5:30."
   mode: 1
   difficulty: 2
-  budget: 9200
+  budget: 9400
   timeLimitSeconds: 330
   minRamGB: 64
   minStorageGB: 2000
   minCores: 12
   minGpuVramGB: 12
+  purpose: 3
+  preferences: 01000000

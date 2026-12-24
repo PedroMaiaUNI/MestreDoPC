@@ -64,7 +64,7 @@ namespace MestreDoPC.EditorTools
         }
     }
 
-    // Garante as 44 peças do pacote (reaproveita as que já existem, pelo id) e as coloca no ComponentDatabase.
+    // Garante as 48 peças do pacote (reaproveita as que já existem, pelo id) e as coloca no ComponentDatabase.
     public static class PartsPackGenerator
     {
         public const string PartsFolder = "Assets/Project/Data/ScriptableObjects/Components";
@@ -127,6 +127,9 @@ namespace MestreDoPC.EditorTools
             void AddCooler(string id, string brand, string model, int price, CoolerType type, SocketType[] sockets, int rating, string desc)
                 => Ensure<CoolerDataSO>(id, brand, model, price, desc, c => { c.type = type; c.supportedSockets = sockets; c.tdpRating = rating; });
 
+            void AddCase(string id, string brand, string model, int price, FormFactor max, string desc)
+                => Ensure<CaseDataSO>(id, brand, model, price, desc, c => c.maxFormFactor = max);
+
             // ---------------- Peças do pacote ----------------
             AddMb("mb_a520mk", "ASUS", "Prime A520M-K", 450, SocketType.AM4, "A520", RamType.DDR4, 64, "Placa-mãe de entrada para processadores AM4 com memória DDR4.");
             AddMb("mb_b550m", "Gigabyte", "B550M DS3H", 620, SocketType.AM4, "B550", RamType.DDR4, 128, "Placa-mãe AM4 mais completa, com bom suporte a processadores topo de linha da plataforma.");
@@ -172,6 +175,11 @@ namespace MestreDoPC.EditorTools
             AddCooler("cooler_ag400", "DeepCool", "AG400", 160, CoolerType.Air, new[] { SocketType.AM4, SocketType.AM5, SocketType.LGA1700 }, 220, "Cooler a ar eficiente, compatível com AM4, AM5 e LGA1700.");
             AddCooler("cooler_hyper212", "Cooler Master", "Hyper 212", 200, CoolerType.Air, new[] { SocketType.AM4, SocketType.AM5 }, 150, "Cooler a ar para AM4 e AM5.");
             AddCooler("cooler_h100i", "Corsair", "iCUE H100i", 850, CoolerType.Liquid, new[] { SocketType.AM4, SocketType.AM5, SocketType.LGA1700 }, 300, "Water cooler de 240 mm, silencioso e potente.");
+
+            AddCase("case_matrexx30", "DeepCool", "Matrexx 30", 180, FormFactor.MicroATX, "Gabinete compacto e barato, para placas-mãe MicroATX e MiniITX.");
+            AddCase("case_q300l", "Cooler Master", "MasterBox Q300L", 320, FormFactor.MicroATX, "Gabinete MicroATX com boa ventilação e filtros de poeira magnéticos.");
+            AddCase("case_nr200", "Cooler Master", "MasterBox NR200", 550, FormFactor.MiniITX, "Gabinete muito pequeno: só aceita placas-mãe MiniITX.");
+            AddCase("case_4000d", "Corsair", "4000D Airflow", 600, FormFactor.ATX, "Gabinete ATX espaçoso, com frente perfurada para bom fluxo de ar.");
 
             int factory = ApplyFactoryCoolers(existing);
             int video = ApplyIntegratedGraphics(existing);

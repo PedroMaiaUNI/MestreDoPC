@@ -14,15 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: ai_m01
   title: Duelo gamer
-  clientBrief: "A IA T\xE9cnica foi treinada em milhares de montagens gamer. D\xE1
-    para ganhar dela jogando em Full HD?\n\nRequisitos: RAM m\xEDn. 16 GB | armazenamento
-    m\xEDn. 1 TB | CPU com 6+ n\xFAcleos | GPU com 6+ GB de VRAM. Or\xE7amento: R$
-    4,300. Tempo: 8:00."
+  clientBrief: "A IA T\xE9cnica foi treinada em milhares de montagens gamer. D\xE1 para ganhar dela jogando em Full HD?\n\nRequisitos: RAM m\xEDn. 16 GB | armazenamento m\xEDn. 1 TB | CPU com 6+ n\xFAcleos | GPU com 6+ GB de VRAM. Or\xE7amento: R$ 4.500. Tempo: 8:00."
   mode: 1
   difficulty: 1
-  budget: 4300
+  budget: 4500
   timeLimitSeconds: 480
   minRamGB: 16
   minStorageGB: 1000
   minCores: 6
   minGpuVramGB: 6
+  purpose: 2
+  preferences: 03000000

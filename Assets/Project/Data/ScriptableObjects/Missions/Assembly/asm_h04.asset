@@ -14,15 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: asm_h04
   title: "Ilha de edi\xE7\xE3o 4K"
-  clientBrief: "Valentina, cineasta: \"Edito material em 4K com v\xE1rias camadas.
-    Quero 12 n\xFAcleos, 2 TB para as filmagens e v\xEDdeo decente.\"\n\nRequisitos:
-    RAM m\xEDn. 32 GB | armazenamento m\xEDn. 2 TB | CPU com 12+ n\xFAcleos | GPU
-    com 8+ GB de VRAM. Or\xE7amento: R$ 6,000. Tempo: 5:00."
+  clientBrief: "Valentina, cineasta: \"Edito material em 4K com v\xE1rias camadas. Quero 12 n\xFAcleos, 2 TB para as filmagens e v\xEDdeo decente.\"\n\nRequisitos: RAM m\xEDn. 32 GB | armazenamento m\xEDn. 2 TB | CPU com 12+ n\xFAcleos | GPU com 8+ GB de VRAM. Or\xE7amento: R$ 6.200. Tempo: 5:00."
   mode: 0
   difficulty: 2
-  budget: 6000
+  budget: 6200
   timeLimitSeconds: 300
   minRamGB: 32
   minStorageGB: 2000
   minCores: 12
   minGpuVramGB: 8
+  purpose: 3
+  preferences: 01000000

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -11,6 +12,8 @@ namespace MestreDoPC
         [SerializeField] private float gap = 0.1f;
 
         private readonly List<PartView> parts = new List<PartView>();
+        public IReadOnlyList<PartView> Parts => parts;   // tudo o que foi comprado e não devolvido
+        public event Action OnChanged;
         private float cursorX;
         private int rowIndex;
 
@@ -30,6 +33,7 @@ namespace MestreDoPC
 
             cursorX += w + gap;
             parts.Add(view);
+            OnChanged?.Invoke();
             return view;
         }
 
@@ -65,6 +69,7 @@ namespace MestreDoPC
 
                 cursorX += w + gap;
             }
+            OnChanged?.Invoke();
         }
     }
 }

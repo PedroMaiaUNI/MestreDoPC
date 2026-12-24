@@ -14,15 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: asm_e04
   title: Lan house do bairro
-  clientBrief: "Ja\xEDlson, dono de lan house: \"Quero uma m\xE1quina para jogos
-    leves de competi\xE7\xE3o. Tem que ter placa de v\xEDdeo dedicada, sem exagero.\"\n\nRequisitos:
-    RAM m\xEDn. 16 GB | armazenamento m\xEDn. 500 GB | CPU com 4+ n\xFAcleos | GPU
-    com 4+ GB de VRAM. Or\xE7amento: R$ 3,400. Tempo: 15:00."
+  clientBrief: "Ja\xEDlson, dono de lan house: \"Quero uma m\xE1quina para jogos leves de competi\xE7\xE3o. Tem que ter placa de v\xEDdeo dedicada, sem exagero.\"\n\nRequisitos: RAM m\xEDn. 16 GB | armazenamento m\xEDn. 500 GB | CPU com 4+ n\xFAcleos | GPU com 4+ GB de VRAM. Or\xE7amento: R$ 3.600. Tempo: 15:00."
   mode: 0
   difficulty: 0
-  budget: 3400
+  budget: 3600
   timeLimitSeconds: 900
   minRamGB: 16
   minStorageGB: 500
   minCores: 4
   minGpuVramGB: 4
+  purpose: 2
+  preferences: 00000000

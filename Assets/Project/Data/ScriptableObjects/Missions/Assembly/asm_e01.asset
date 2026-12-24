@@ -14,15 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: asm_e01
   title: Primeiro PC da faculdade
-  clientBrief: "Marina, caloura de Pedagogia: \"Preciso de um PC para trabalhos,
-    pesquisas e aulas online. Nada de jogos pesados, s\xF3 confi\xE1vel e barato.\"\n\nRequisitos:
-    RAM m\xEDn. 8 GB | armazenamento m\xEDn. 240 GB | CPU com 4+ n\xFAcleos. Or\xE7amento:
-    R$ 2,600."
+  clientBrief: "Marina, caloura de Pedagogia: \"Preciso de um PC para trabalhos, pesquisas e aulas online. Nada de jogos pesados, s\xF3 confi\xE1vel e barato.\"\n\nRequisitos: RAM m\xEDn. 8 GB | armazenamento m\xEDn. 240 GB | CPU com 4+ n\xFAcleos. Or\xE7amento: R$ 2.800."
   mode: 0
   difficulty: 0
-  budget: 2600
+  budget: 2800
   timeLimitSeconds: 0
   minRamGB: 8
   minStorageGB: 240
   minCores: 4
   minGpuVramGB: 0
+  purpose: 0
+  preferences: 00000000

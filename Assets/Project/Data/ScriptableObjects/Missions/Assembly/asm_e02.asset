@@ -14,15 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: asm_e02
   title: "Home office do seu Ant\xF4nio"
-  clientBrief: "Seu Ant\xF4nio, contador: \"Vivo com dezenas de abas e planilhas
-    abertas. Preciso de mem\xF3ria de sobra e espa\xE7o para os arquivos dos clientes.\"\n\nRequisitos:
-    RAM m\xEDn. 16 GB | armazenamento m\xEDn. 500 GB | CPU com 4+ n\xFAcleos. Or\xE7amento:
-    R$ 3,000."
+  clientBrief: "Seu Ant\xF4nio, contador: \"Vivo com dezenas de abas e planilhas abertas. Preciso de mem\xF3ria de sobra e espa\xE7o para os arquivos dos clientes.\"\n\nRequisitos: RAM m\xEDn. 16 GB | armazenamento m\xEDn. 500 GB | CPU com 4+ n\xFAcleos. Or\xE7amento: R$ 3.200."
   mode: 0
   difficulty: 0
-  budget: 3000
+  budget: 3200
   timeLimitSeconds: 0
   minRamGB: 16
   minStorageGB: 500
   minCores: 4
   minGpuVramGB: 0
+  purpose: 1
+  preferences: 01000000

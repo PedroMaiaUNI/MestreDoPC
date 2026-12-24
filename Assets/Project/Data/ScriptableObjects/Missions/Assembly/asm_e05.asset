@@ -14,15 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: asm_e05
   title: Setup da turma de TI
-  clientBrief: "Davi, aluno de TI: \"Vou programar, rodar m\xE1quinas virtuais e
-    fazer os laborat\xF3rios da faculdade. Quero um processador com bons n\xFAcleos.\"\n\nRequisitos:
-    RAM m\xEDn. 16 GB | armazenamento m\xEDn. 500 GB | CPU com 6+ n\xFAcleos. Or\xE7amento:
-    R$ 3,000. Tempo: 15:00."
+  clientBrief: "Davi, aluno de TI: \"Vou programar, rodar m\xE1quinas virtuais e fazer os laborat\xF3rios da faculdade. Quero um processador com bons n\xFAcleos.\"\n\nRequisitos: RAM m\xEDn. 16 GB | armazenamento m\xEDn. 500 GB | CPU com 6+ n\xFAcleos. Or\xE7amento: R$ 3.200. Tempo: 15:00."
   mode: 0
   difficulty: 0
-  budget: 3000
+  budget: 3200
   timeLimitSeconds: 900
   minRamGB: 16
   minStorageGB: 500
   minCores: 6
   minGpuVramGB: 0
+  purpose: 1
+  preferences: 01000000

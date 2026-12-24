@@ -14,15 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: asm_h01
   title: "Esta\xE7\xE3o de renderiza\xE7\xE3o 3D"
-  clientBrief: "Helena, animadora: \"Renderizo cenas pesadas com texturas enormes.
-    Preciso de muita RAM, 8 n\xFAcleos e uma placa de v\xEDdeo com 12 GB.\"\n\nRequisitos:
-    RAM m\xEDn. 64 GB | armazenamento m\xEDn. 1 TB | CPU com 8+ n\xFAcleos | GPU
-    com 12+ GB de VRAM. Or\xE7amento: R$ 8,800. Tempo: 6:00."
+  clientBrief: "Helena, animadora: \"Renderizo cenas pesadas com texturas enormes. Preciso de muita RAM, 8 n\xFAcleos e uma placa de v\xEDdeo com 12 GB.\"\n\nRequisitos: RAM m\xEDn. 64 GB | armazenamento m\xEDn. 1 TB | CPU com 8+ n\xFAcleos | GPU com 12+ GB de VRAM. Or\xE7amento: R$ 9.000. Tempo: 6:00."
   mode: 0
   difficulty: 2
-  budget: 8800
+  budget: 9000
   timeLimitSeconds: 360
   minRamGB: 64
   minStorageGB: 1000
   minCores: 8
   minGpuVramGB: 12
+  purpose: 3
+  preferences: 02000000

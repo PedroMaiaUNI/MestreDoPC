@@ -14,15 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: asm_m03
   title: Editor freelancer
-  clientBrief: "Caio, editor de v\xEDdeo: \"A linha do tempo trava toda hora. Preciso
-    de muita mem\xF3ria, um bom processador e espa\xE7o para os projetos.\"\n\nRequisitos:
-    RAM m\xEDn. 32 GB | armazenamento m\xEDn. 1 TB | CPU com 8+ n\xFAcleos | GPU
-    com 6+ GB de VRAM. Or\xE7amento: R$ 5,200. Tempo: 8:00."
+  clientBrief: "Caio, editor de v\xEDdeo: \"A linha do tempo trava toda hora. Preciso de muita mem\xF3ria, um bom processador e espa\xE7o para os projetos.\"\n\nRequisitos: RAM m\xEDn. 32 GB | armazenamento m\xEDn. 1 TB | CPU com 8+ n\xFAcleos | GPU com 6+ GB de VRAM. Or\xE7amento: R$ 5.400. Tempo: 8:00."
   mode: 0
   difficulty: 1
-  budget: 5200
+  budget: 5400
   timeLimitSeconds: 480
   minRamGB: 32
   minStorageGB: 1000
   minCores: 8
   minGpuVramGB: 6
+  purpose: 3
+  preferences: 01000000

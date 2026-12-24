@@ -14,15 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: asm_m01
   title: Gamer de entrada
-  clientBrief: "Rafael, 17 anos: \"Quero jogar os lan\xE7amentos em Full HD sem gastar
-    uma fortuna. A placa de v\xEDdeo \xE9 o que mais importa.\"\n\nRequisitos: RAM
-    m\xEDn. 16 GB | armazenamento m\xEDn. 500 GB | CPU com 6+ n\xFAcleos | GPU com
-    6+ GB de VRAM. Or\xE7amento: R$ 4,300. Tempo: 9:00."
+  clientBrief: "Rafael, 17 anos: \"Quero jogar os lan\xE7amentos em Full HD sem gastar uma fortuna. A placa de v\xEDdeo \xE9 o que mais importa.\"\n\nRequisitos: RAM m\xEDn. 16 GB | armazenamento m\xEDn. 500 GB | CPU com 6+ n\xFAcleos | GPU com 6+ GB de VRAM. Or\xE7amento: R$ 4.500. Tempo: 9:00."
   mode: 0
   difficulty: 1
-  budget: 4300
+  budget: 4500
   timeLimitSeconds: 540
   minRamGB: 16
   minStorageGB: 500
   minCores: 6
   minGpuVramGB: 6
+  purpose: 2
+  preferences: 00000000

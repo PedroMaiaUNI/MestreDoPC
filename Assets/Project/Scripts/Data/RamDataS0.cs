@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace MestreDoPC{
@@ -10,5 +11,12 @@ namespace MestreDoPC{
 
         public override ComponentCategory Category => ComponentCategory.Ram;
         public override string SpecsSummary => $"{type} • {capacityGB} GB • {speedMhz} MHz";
+
+        public override IEnumerable<(string label, string value)> SpecSheet()
+        {
+            yield return ("Tipo", type.ToString());
+            yield return ("Capacidade por módulo", $"{capacityGB} GB");
+            yield return ("Velocidade", $"{speedMhz} MHz");
+        }
     }
 }

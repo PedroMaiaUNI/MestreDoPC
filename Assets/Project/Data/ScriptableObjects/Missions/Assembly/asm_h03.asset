@@ -14,15 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: asm_h03
   title: "Laborat\xF3rio de IA"
-  clientBrief: "Prof. Nunes: \"Vou treinar modelos de IA na universidade. Preciso
-    de 64 GB de RAM, 2 TB de espa\xE7o e uma GPU com 16 GB.\"\n\nRequisitos: RAM
-    m\xEDn. 64 GB | armazenamento m\xEDn. 2 TB | CPU com 8+ n\xFAcleos | GPU com
-    16+ GB de VRAM. Or\xE7amento: R$ 10,000. Tempo: 6:00."
+  clientBrief: "Prof. Nunes: \"Vou treinar modelos de IA na universidade. Preciso de 64 GB de RAM, 2 TB de espa\xE7o e uma GPU com 16 GB.\"\n\nRequisitos: RAM m\xEDn. 64 GB | armazenamento m\xEDn. 2 TB | CPU com 8+ n\xFAcleos | GPU com 16+ GB de VRAM. Or\xE7amento: R$ 10.200. Tempo: 6:00."
   mode: 0
   difficulty: 2
-  budget: 10000
+  budget: 10200
   timeLimitSeconds: 360
   minRamGB: 64
   minStorageGB: 2000
   minCores: 8
   minGpuVramGB: 16
+  purpose: 1
+  preferences: 0200000003000000

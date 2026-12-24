@@ -14,15 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: asm_m04
   title: "Escrit\xF3rio de arquitetura"
-  clientBrief: "Let\xEDcia, arquiteta: \"Modelamos projetos em 3D e renderizamos
-    imagens. Precisa de bastante mem\xF3ria e uma placa de v\xEDdeo razo\xE1vel.\"\n\nRequisitos:
-    RAM m\xEDn. 32 GB | armazenamento m\xEDn. 500 GB | CPU com 6+ n\xFAcleos | GPU
-    com 4+ GB de VRAM. Or\xE7amento: R$ 4,400. Tempo: 7:00."
+  clientBrief: "Let\xEDcia, arquiteta: \"Modelamos projetos em 3D e renderizamos imagens. Precisa de bastante mem\xF3ria e uma placa de v\xEDdeo razo\xE1vel.\"\n\nRequisitos: RAM m\xEDn. 32 GB | armazenamento m\xEDn. 500 GB | CPU com 6+ n\xFAcleos | GPU com 4+ GB de VRAM. Or\xE7amento: R$ 4.600. Tempo: 7:00."
   mode: 0
   difficulty: 1
-  budget: 4400
+  budget: 4600
   timeLimitSeconds: 420
   minRamGB: 32
   minStorageGB: 500
   minCores: 6
   minGpuVramGB: 4
+  purpose: 3
+  preferences: 02000000

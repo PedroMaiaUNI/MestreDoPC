@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace MestreDoPC
@@ -23,5 +24,14 @@ namespace MestreDoPC
                 ? $" • vídeo integrado: {(string.IsNullOrEmpty(integratedGpuName) ? "sim" : integratedGpuName)}"
                 : " • sem vídeo integrado")
             + (bundledCooler != null ? $" • inclui cooler {bundledCooler.model}" : " • sem cooler");
+
+        public override IEnumerable<(string label, string value)> SpecSheet()
+        {
+            yield return ("Soquete", socket.ToString());
+            yield return ("Núcleos / threads", $"{cores} / {threads}");
+            yield return ("Consumo (TDP)", $"{tdp} W");
+            yield return ("Vídeo integrado", hasIntegratedGraphics ? (string.IsNullOrEmpty(integratedGpuName) ? "Sim" : $"{integratedGpuName} ({integratedVramGB} GB)") : "Não: precisa de placa de vídeo");
+            yield return ("Cooler incluso", bundledCooler != null ? bundledCooler.DisplayName : "Não");
+        }
     }
 }

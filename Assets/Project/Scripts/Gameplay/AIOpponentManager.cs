@@ -104,6 +104,9 @@ namespace MestreDoPC
 
             var lines = player.detailLines;
             lines.Clear();
+            if (!player.success)
+                lines.Add(player.timedOut ? "O tempo acabou antes de você ligar o PC: sua montagem não pontua."
+                                          : "Seu PC não ligou: sua montagem não pontua.");
             lines.Add($"Você: {player.Total} pts   |   {profile.displayName}: {aiScore} pts");
             lines.Add($"Tempo: você {Fmt(player.elapsedSeconds)}   |   IA {Fmt(aiTime)}");
             lines.Add($"Montagem: você R$ {player.buildPrice:N0}   |   IA R$ {aiBuild.TotalPrice:N0}   (orçamento R$ {mission.budget:N0})");
@@ -115,7 +118,7 @@ namespace MestreDoPC
             lines.Add($"   Orçamento: {player.budgetScore} / {ScoreCalculator.MaxBudget}");
             lines.Add($"   Tempo: {player.timeScore} / {ScoreCalculator.MaxTime}");
             if (player.penalty > 0) lines.Add($"   Penalidade por tentativas erradas: -{player.penalty}");
-            foreach (var u in player.unmetRequirements) lines.Add("   Requisito não atendido: " + u);
+            foreach (var u in player.unmetRequirements) lines.Add("   Não atendido: " + u);
             foreach (var i in player.issues) lines.Add("   Problema: " + i);
             lines.Add("");
             lines.Add($"Montagem da {profile.displayName}:");

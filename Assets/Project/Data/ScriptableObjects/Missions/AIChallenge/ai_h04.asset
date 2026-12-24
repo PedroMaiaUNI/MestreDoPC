@@ -14,15 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: ai_h04
   title: "Edi\xE7\xE3o 4K contra o rel\xF3gio"
-  clientBrief: "A IA Mestre monta uma ilha de edi\xE7\xE3o 4K em poucos minutos.
-    Ser\xE1 que voc\xEA consegue ser mais r\xE1pido?\n\nRequisitos: RAM m\xEDn. 32
-    GB | armazenamento m\xEDn. 2 TB | CPU com 12+ n\xFAcleos | GPU com 8+ GB de VRAM.
-    Or\xE7amento: R$ 6,000. Tempo: 5:00."
+  clientBrief: "A IA Mestre monta uma ilha de edi\xE7\xE3o 4K em poucos minutos. Ser\xE1 que voc\xEA consegue ser mais r\xE1pido?\n\nRequisitos: RAM m\xEDn. 32 GB | armazenamento m\xEDn. 2 TB | CPU com 12+ n\xFAcleos | GPU com 8+ GB de VRAM. Or\xE7amento: R$ 6.200. Tempo: 5:00."
   mode: 1
   difficulty: 2
-  budget: 6000
+  budget: 6200
   timeLimitSeconds: 300
   minRamGB: 32
   minStorageGB: 2000
   minCores: 12
   minGpuVramGB: 8
+  purpose: 3
+  preferences: 02000000

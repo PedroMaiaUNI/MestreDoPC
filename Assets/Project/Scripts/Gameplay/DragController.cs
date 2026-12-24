@@ -40,6 +40,12 @@ namespace MestreDoPC
             var part = hit.collider.GetComponentInParent<PartView>();
             if (part == null) return;
 
+            if (part.CurrentSlot != null && !BuildManager.Instance.CanRemove(part))
+            {
+                Say("Tire as outras peças antes de remover o gabinete.");
+                return;
+            }
+
             AudioManager.Play(part.CurrentSlot != null ? Sfx.Remove : Sfx.Pick);
             if (part.CurrentSlot != null) BuildManager.Instance.Remove(part);
 
@@ -52,6 +58,7 @@ namespace MestreDoPC
                 grabOffset.y = 0f;
             }
 
+            if (!WorkshopFlow.CanAssemble) return;   // na loja a peça só pode ser devolvida
             foreach (var s in PartSlot.All)
                 s.SetHighlight(s.category == part.Data.Category, part);
         }
@@ -80,6 +87,13 @@ namespace MestreDoPC
             }
 
             PartSlot target = FindBestSlot(dragged);
+            if (target != null && !WorkshopFlow.CanAssemble)
+            {
+                Say("Termine as compras e vá para a bancada para montar.");
+                dragged.SendHome();
+                dragged = null;
+                return;
+            }
             if (target != null && BuildManager.Instance.TryInstall(target, dragged, out string msg))
             {
                 Say(msg);
