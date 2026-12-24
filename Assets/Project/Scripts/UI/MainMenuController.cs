@@ -54,27 +54,16 @@ namespace MestreDoPC
         private void ShowDifficultyFor(GameMode mode)
         {
             string title;
-            string[] labels;
-
             switch (mode)
             {
-                case GameMode.AIChallenge:
-                    title = "Contra a IA: escolha o rival";
-                    labels = new[] { "IA Amadora", "IA Técnica", "IA Mestre" };
-                    break;
-                case GameMode.Maintenance:
-                    title = "Manutenção: escolha o nível";
-                    labels = new[] { "Fácil", "Médio", "Difícil" };
-                    break;
-                default:
-                    title = "Montagem: escolha a dificuldade";
-                    labels = new[] { "Fácil", "Médio", "Difícil" };
-                    break;
+                case GameMode.AIChallenge: title = "Escolha o rival"; break;
+                case GameMode.Maintenance: title = "Manutenção: escolha o nível"; break;
+                default:                   title = "Montagem: escolha o nível"; break;
             }
 
             if (difficultyTitle != null) difficultyTitle.text = title;
-            for (int i = 0; i < difficultyLabels.Length && i < labels.Length; i++)
-                if (difficultyLabels[i] != null) difficultyLabels[i].text = labels[i];
+            for (int i = 0; i < difficultyLabels.Length && i < 3; i++)
+                if (difficultyLabels[i] != null) difficultyLabels[i].text = DifficultyNames.Of(mode, (Difficulty)i);
 
             Show(difficultyPanel);
         }

@@ -22,6 +22,8 @@ namespace MestreDoPC
         public float masterVolume = 1f;
         public float musicVolume = 1f;
         public float sfxVolume = 1f;
+        public bool muted;
+        public bool longMessages;   // avisos da bancada ficam mais tempo na tela
         public List<string> completedMissionIds = new List<string>();
         public List<RecordEntry> records = new List<RecordEntry>();
     }

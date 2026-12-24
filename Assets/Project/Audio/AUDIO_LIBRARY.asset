@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b7ac6e9e4b5fb15e237d872beb21bc13, type: 3}
+  m_Name: AUDIO_LIBRARY
+  m_EditorClassIdentifier: 
+  click:
+    clip: {fileID: 8300000, guid: 3190dba7f58662e4890317ab03f1975c, type: 3}
+    volume: 0.5
+  error:
+    clip: {fileID: 8300000, guid: 03241a07b834b1c306889378ddc3d255, type: 3}
+    volume: 0.7
+  warning:
+    clip: {fileID: 8300000, guid: 3be1d7897b7e21052b7ddbe4af0eb87f, type: 3}
+    volume: 0.6
+  pick:
+    clip: {fileID: 8300000, guid: d49fafeb67b49ce7f8065589eaed559f, type: 3}
+    volume: 0.6
+  snap:
+    clip: {fileID: 8300000, guid: fb7c64b264a6641160e1feae857c4962, type: 3}
+    volume: 0.9
+  remove:
+    clip: {fileID: 8300000, guid: 426773f94c5b5d70a8e710263e685371, type: 3}
+    volume: 0.7
+  purchase:
+    clip: {fileID: 8300000, guid: 1fc46ed5c3a9469baac13b808dc13d93, type: 3}
+    volume: 0.6
+  refund:
+    clip: {fileID: 8300000, guid: eda2126075ca700173bad123f77127e1, type: 3}
+    volume: 0.6
+  clean:
+    clip: {fileID: 8300000, guid: 2966d12f04f552fe6df9a09fe33cc7fa, type: 3}
+    volume: 0.6
+  powerOn:
+    clip: {fileID: 8300000, guid: 38d95c1fa591c343306b67f8f798b6f1, type: 3}
+    volume: 0.8
+  powerFail:
+    clip: {fileID: 8300000, guid: d4bc8e7a49efcae97947a2ee59d865e4, type: 3}
+    volume: 0.8
+  serviceDone:
+    clip: {fileID: 8300000, guid: fc2f578a1badf00475a80ba8b2436c35, type: 3}
+    volume: 0.7
+  musicMenu:
+    clip: {fileID: 8300000, guid: 1c8fa4e7d6189d6c75faa3c52a17ca21, type: 3}
+    volume: 0.35
+  musicAssembly:
+    clip: {fileID: 8300000, guid: 2495942de3c6522e8bb707e1882a1b56, type: 3}
+    volume: 0.35
+  musicMaintenance:
+    clip: {fileID: 8300000, guid: ac143b2c7996e461be4e462d9dd90702, type: 3}
+    volume: 0.35
+  musicAIChallenge:
+    clip: {fileID: 8300000, guid: 4de4f1eec7cfcddd8b9aa3e7f94b9f93, type: 3}
+    volume: 0.35
+  victory:
+    clip: {fileID: 8300000, guid: 0bec257b8e297d163a9c94247f078268, type: 3}
+    volume: 0.7
+  defeat:
+    clip: {fileID: 8300000, guid: 88c8781c6240691d546460eb3267b004, type: 3}
+    volume: 0.7
+  ambientWorkshop:
+    clip: {fileID: 8300000, guid: 6bb0145288594c8fd683c5f85d58a926, type: 3}
+    volume: 0.2

@@ -12,6 +12,7 @@ namespace MestreDoPC
         [SerializeField] private float fadeDuration = 0.25f;
 
         private bool isLoading;
+        public bool IsLoading => isLoading;
 
         public void Load(string sceneName)
         {

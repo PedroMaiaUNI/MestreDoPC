@@ -1,33 +1,36 @@
-using MestreDoPC;
-using System.Collections;
-using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace MestreDoPC
 {
+    // Volumes e mudo ficam no AudioSettingsPanel; tela cheia, no FullscreenButton.
     public class OptionsController : MonoBehaviour
     {
+        [SerializeField] private TMP_Text messagesLabel;
 
-        [SerializeField] private GameObject OptionsPanel;
+        private void Start() => RefreshMessagesLabel();
 
-
-        //public bool active = true;
-
-        void Start()
+        // Ligar nos botões (OnClick, sem parâmetro).
+        public void OnToggleMessages()
         {
-            ShowOptions();
-#if UNITY_WEBGL && !UNITY_EDITOR
-            
-#endif
+            if (SaveManager.Instance == null) return;
+            var settings = SaveManager.Instance.Data;
+            settings.longMessages = !settings.longMessages;
+            SaveManager.Instance.Save();
+            RefreshMessagesLabel();
         }
 
-        private void Show(GameObject panel)
+        public void OnMainMenu()
         {
-            OptionsPanel.SetActive(panel == OptionsPanel);
+            if (SceneLoader.Instance != null) SceneLoader.Instance.Load(SceneNames.MainMenu);
+            else SceneManager.LoadScene(SceneNames.MainMenu);
         }
 
-        public void ShowOptions() => Show(OptionsPanel);
-
-        public void OnMainMenu() => SceneLoader.Instance.Load(SceneNames.MainMenu);
+        private void RefreshMessagesLabel()
+        {
+            bool isLong = SaveManager.Instance != null && SaveManager.Instance.Data.longMessages;
+            if (messagesLabel != null) messagesLabel.text = isLong ? "Avisos: longos" : "Avisos: normais";
+        }
     }
 }

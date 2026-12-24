@@ -122,12 +122,14 @@ namespace MestreDoPC
             if (!part.Sellable)
             {
                 Say("Essa peça não pode ser devolvida.");
+                AudioManager.Play(Sfx.Error);
                 return false;
             }
 
             string name = part.Data.DisplayName;
             int refund = RefundFor(part);
             BudgetManager.Instance.Refund(refund);
+            AudioManager.Play(Sfx.Refund);
 
             if (part.BundledChild != null) Discard(part.BundledChild);
             Discard(part);

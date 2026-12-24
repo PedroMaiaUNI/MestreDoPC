@@ -115,6 +115,7 @@ namespace MestreDoPC
             if (!BudgetManager.Instance.CanAfford(data.price))
             {
                 Say("Orçamento insuficiente.");
+                AudioManager.Play(Sfx.Error);
                 return;
             }
 
@@ -127,6 +128,7 @@ namespace MestreDoPC
 
             part.PurchasePrice = data.price;
             BudgetManager.Instance.TryPurchase(data.price);
+            AudioManager.Play(Sfx.Purchase);
 
             string extra = "";
             if (data is CpuDataSO cpu && cpu.bundledCooler != null)

@@ -21,12 +21,13 @@ namespace MestreDoPC
 
         private void Update()
         {
+            if (Time.timeScale == 0f) return;   // pausado
             if (dragged == null)
             {
                 if (Input.GetMouseButtonDown(0)) TryPick();
             }
-            else if (Input.GetMouseButtonUp(0)) Drop();
             else if (Input.GetMouseButton(0)) Drag();
+            else Drop();   // soltou (inclusive se soltou durante a pausa)
         }
 
         private void TryPick()
@@ -39,6 +40,7 @@ namespace MestreDoPC
             var part = hit.collider.GetComponentInParent<PartView>();
             if (part == null) return;
 
+            AudioManager.Play(part.CurrentSlot != null ? Sfx.Remove : Sfx.Pick);
             if (part.CurrentSlot != null) BuildManager.Instance.Remove(part);
 
             dragged = part;
@@ -88,6 +90,7 @@ namespace MestreDoPC
                 {
                     BuildManager.Instance.CanInstall(target, dragged, out string reason);
                     Say(reason);
+                    AudioManager.Play(Sfx.Error);
                 }
                 else Say("Peça devolvida à bandeja.");
 

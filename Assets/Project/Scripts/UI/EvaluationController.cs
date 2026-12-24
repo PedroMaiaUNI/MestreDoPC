@@ -24,6 +24,7 @@ namespace MestreDoPC
             var r = MissionSession.LastResult;
             if (r == null)
             {
+                AudioManager.PlayOutcome(0);
                 titleText.text = "Nenhum resultado disponível";
                 scoreText.text = "";
                 recordText.gameObject.SetActive(false);
@@ -52,6 +53,7 @@ namespace MestreDoPC
             recordText.gameObject.SetActive(r.isNewRecord);
             if (r.isNewRecord) recordText.text = "Novo recorde!";
             detailsText.text = details;
+            AudioManager.PlayOutcome(outcome);
 
             StartCoroutine(CountUp(r.Total));
             StartCoroutine(ScrollToTop());

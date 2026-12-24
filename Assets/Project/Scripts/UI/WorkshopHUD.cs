@@ -36,7 +36,8 @@ namespace MestreDoPC
         private IEnumerator MessageRoutine(string message)
         {
             messageText.text = message;
-            yield return new WaitForSeconds(messageDuration);
+            bool isLong = SaveManager.Instance != null && SaveManager.Instance.Data.longMessages;
+            yield return new WaitForSeconds(isLong ? messageDuration * 2f : messageDuration);
             messageText.text = "";
         }
 

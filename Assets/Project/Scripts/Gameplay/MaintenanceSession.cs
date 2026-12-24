@@ -157,6 +157,7 @@ namespace MestreDoPC
 
             if (Plugged) unpluggedActions++;
 
+            AudioManager.Play(Sfx.Clean);
             var d = defects.FirstOrDefault(x => x.part == part && x.data.type == DefectType.Dust);
             if (d != null && !d.cleaned)
             {
@@ -178,6 +179,7 @@ namespace MestreDoPC
             var missing = CompatibilityChecker.MissingParts(build);
             if (missing.Length > 0)
             {
+                AudioManager.Play(Sfx.PowerFail);
                 Say("O PC não liga: faltam peças (" + string.Join(", ", missing) + ").");
                 return;
             }
@@ -185,6 +187,7 @@ namespace MestreDoPC
             var report = BuildManager.Instance.Report;
             if (report.HasErrors)
             {
+                AudioManager.Play(Sfx.PowerFail);
                 Say("O PC não liga: " + report.Issues.First(i => i.Severity == IssueSeverity.Error).Message);
                 return;
             }
@@ -192,10 +195,12 @@ namespace MestreDoPC
             var active = defects.FirstOrDefault(d => !IsResolved(d));
             if (active != null)
             {
+                AudioManager.Play(Sfx.Warning);
                 Say("Resultado do teste: " + active.data.symptom);
                 return;
             }
 
+            AudioManager.Play(Sfx.PowerOn);
             Say("O PC ligou e funciona perfeitamente! Se terminou, clique em Finalizar serviço.");
         }
 
@@ -208,6 +213,7 @@ namespace MestreDoPC
         {
             if (Finished || !Plugged) return;
             unpluggedActions++;
+            AudioManager.Play(Sfx.Warning);
             Say("Cuidado! Você mexeu no PC com ele ligado na tomada. Desconecte antes de manipular peças.");
         }
 
@@ -300,6 +306,7 @@ namespace MestreDoPC
             }
 
             MissionSession.LastResult = r;
+            AudioManager.Play(success ? Sfx.ServiceDone : Sfx.PowerFail);
 
             if (SaveManager.Instance != null && r.Total > 0)
             {

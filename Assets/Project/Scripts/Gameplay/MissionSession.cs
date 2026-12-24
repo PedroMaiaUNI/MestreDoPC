@@ -55,6 +55,7 @@ namespace MestreDoPC
             var missing = CompatibilityChecker.MissingParts(BuildManager.Instance.Build);
             if (missing.Length > 0)
             {
+                AudioManager.Play(Sfx.Error);
                 if (WorkshopHUD.Instance != null)
                     WorkshopHUD.Instance.ShowMessage("Ainda faltam peças: " + string.Join(", ", missing));
                 return;
@@ -71,6 +72,7 @@ namespace MestreDoPC
                 BudgetManager.Instance.Spent, Elapsed, BuildManager.Instance.WrongAttempts);
             LastResult.timedOut = timedOut;
             OnResultReady?.Invoke(LastResult);
+            AudioManager.Play(LastResult.bootable ? Sfx.PowerOn : Sfx.PowerFail);
 
             if (SaveManager.Instance != null && LastResult.Total > 0)
             {

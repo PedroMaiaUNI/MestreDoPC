@@ -57,15 +57,18 @@ namespace MestreDoPC
                 WrongAttempts++;
                 part.SetFeedback(PartFeedback.Error);
                 message = "Instalada, mas há uma incompatibilidade!";
+                AudioManager.Play(Sfx.Error);
             }
             else if (warnAfter > warnBefore)
             {
                 part.SetFeedback(PartFeedback.Warning);
                 message = "Instalada, mas com um alerta.";
+                AudioManager.Play(Sfx.Warning);
             }
             else
             {
                 message = "Peça instalada.";
+                AudioManager.Play(Sfx.Snap);
 
                 // Placa de vídeo dedicada + CPU com vídeo integrado: a integrada passa a ficar desativada.
                 if (part.Data is GpuDataSO && Build.cpu != null && Build.cpu.hasIntegratedGraphics)
