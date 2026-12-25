@@ -12,6 +12,7 @@ namespace MestreDoPC
         private PartView dragged;
         private Plane dragPlane;
         private Vector3 grabOffset;
+        private bool lifted;
 
         private void Awake()
         {
@@ -22,6 +23,11 @@ namespace MestreDoPC
         private void Update()
         {
             if (Time.timeScale == 0f) return;   // pausado
+            if (PowerSequence.Playing)          // PC ligando: ninguém mexe nas peças
+            {
+                if (dragged != null) Cancel();
+                return;
+            }
             if (dragged == null)
             {
                 if (Input.GetMouseButtonDown(0)) TryPick();
@@ -50,8 +56,10 @@ namespace MestreDoPC
             if (part.CurrentSlot != null) BuildManager.Instance.Remove(part);
 
             dragged = part;
+            part.Motion.SetHeld(true);
             if (SellZone.Instance != null) SellZone.Instance.BeginDrag(part);
             grabOffset = Vector3.zero;
+            lifted = false;
             if (dragPlane.Raycast(ray, out float e))
             {
                 grabOffset = part.transform.position - ray.GetPoint(e); // evita a peça "pular" para o cursor
@@ -70,12 +78,30 @@ namespace MestreDoPC
 
             Vector3 p = ray.GetPoint(enter) + grabOffset;
             p.y = liftHeight;
+            if (!lifted)
+            {
+                // Sobe suave da bancada até a altura de arrasto.
+                Vector3 from = dragged.Motion.VisiblePosition;
+                dragged.transform.position = p;
+                dragged.Motion.GlideFrom(from, 0.12f);
+                lifted = true;
+            }
             dragged.transform.position = p;
+        }
+
+        private void Cancel()
+        {
+            foreach (var s in PartSlot.All) s.SetHighlight(false);
+            if (SellZone.Instance != null) SellZone.Instance.EndDrag();
+            dragged.Motion.SetHeld(false);
+            dragged.SendHome();
+            dragged = null;
         }
 
         private void Drop()
         {
             foreach (var s in PartSlot.All) s.SetHighlight(false);
+            dragged.Motion.SetHeld(false);
 
             bool overSell = SellZone.Instance != null && SellZone.Instance.Contains(Input.mousePosition);
             if (SellZone.Instance != null) SellZone.Instance.EndDrag();

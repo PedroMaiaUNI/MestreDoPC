@@ -1,0 +1,68 @@
+newmtl PM_Dark
+Kd 0.1 0.11 0.13
+
+newmtl PM_Graphite
+Kd 0.24 0.27 0.32
+
+newmtl PM_Metal
+Kd 0.7 0.73 0.78
+
+newmtl PM_Board
+Kd 0.07 0.27 0.22
+
+newmtl PM_Gold
+Kd 0.9 0.7 0.28
+
+newmtl PM_White
+Kd 0.9 0.92 0.94
+
+newmtl PM_Accent
+Kd 0.18 0.62 0.95
+
+newmtl PM_Glow
+Kd 0.35 0.42 0.5
+
+newmtl PM_Glass
+Kd 0.16 0.24 0.34
+
+newmtl PM_Bench
+Kd 0.36 0.27 0.21
+
+newmtl PM_Mat
+Kd 0.13 0.24 0.31
+
+newmtl PM_MatLine
+Kd 0.3 0.52 0.62
+
+newmtl PM_Wall
+Kd 0.17 0.21 0.29
+
+newmtl PM_WallPanel
+Kd 0.22 0.27 0.36
+
+newmtl PM_Floor
+Kd 0.11 0.13 0.18
+
+newmtl PM_Cardboard
+Kd 0.66 0.5 0.34
+
+newmtl PM_Red
+Kd 0.8 0.22 0.22
+
+newmtl PM_Yellow
+Kd 0.95 0.75 0.2
+
+newmtl PM_Green
+Kd 0.25 0.7 0.42
+
+newmtl PM_Screen
+Kd 0.05 0.12 0.2
+
+newmtl PM_NeonBlue
+Kd 0.25 0.75 1
+
+newmtl PM_NeonOrange
+Kd 1 0.58 0.18
+
+newmtl PM_NeonPurple
+Kd 0.7 0.4 1

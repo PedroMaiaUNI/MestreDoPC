@@ -126,7 +126,9 @@ namespace MestreDoPC
                 depth = b.size.z;
             }
 
-            view.SetHome(parkingOrigin.position + new Vector3(0f, 0f, -(parkCursor + depth * 0.5f)));
+            var pos = parkingOrigin.position + new Vector3(0f, 0f, -(parkCursor + depth * 0.5f));
+            pos.y = PartFactory.TrayHeight(view.Data);
+            view.SetHome(pos);
             parkCursor += depth + 0.1f;
         }
 
@@ -170,7 +172,7 @@ namespace MestreDoPC
 
         public void RunTest()
         {
-            if (Finished) return;
+            if (Finished || PowerSequence.Playing) return;
             if (!Plugged) { Say("Conecte o PC à tomada para testar."); return; }
 
             Elapsed += testTimeCost;
@@ -179,6 +181,7 @@ namespace MestreDoPC
             var missing = CompatibilityChecker.MissingParts(build);
             if (missing.Length > 0)
             {
+                PowerSequence.Play(false);
                 AudioManager.Play(Sfx.PowerFail);
                 Say("O PC não liga: faltam peças (" + string.Join(", ", missing) + ").");
                 return;
@@ -187,6 +190,7 @@ namespace MestreDoPC
             var report = BuildManager.Instance.Report;
             if (report.HasErrors)
             {
+                PowerSequence.Play(false);
                 AudioManager.Play(Sfx.PowerFail);
                 Say("O PC não liga: " + report.Issues.First(i => i.Severity == IssueSeverity.Error).Message);
                 return;
@@ -200,6 +204,7 @@ namespace MestreDoPC
                 return;
             }
 
+            PowerSequence.Play(true);
             AudioManager.Play(Sfx.PowerOn);
             Say("O PC ligou e funciona perfeitamente! Se terminou, clique em Finalizar serviço.");
         }
@@ -324,6 +329,11 @@ namespace MestreDoPC
                 SaveManager.Instance.MarkMissionCompleted(Case.id);
             }
 
+            PowerSequence.Play(success, OpenResult);
+        }
+
+        private static void OpenResult()
+        {
             if (SceneLoader.Instance != null) SceneLoader.Instance.Load(SceneNames.Evaluation);
             else SceneManager.LoadScene(SceneNames.Evaluation);
         }

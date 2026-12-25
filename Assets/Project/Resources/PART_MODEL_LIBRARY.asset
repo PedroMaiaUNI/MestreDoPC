@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 42ba1fe245cf26532d9f903fe5997aef, type: 3}
+  m_Name: PART_MODEL_LIBRARY
+  m_EditorClassIdentifier: 
+  entries:
+  - shape: 0
+    model: {fileID: 919132149155446097, guid: e72c88e37b8e389baf0ece419b0e0d7d, type: 3}
+    icon: {fileID: 21300000, guid: 56d95423e821462b488d5633a2680fac, type: 3}
+  - shape: 1
+    model: {fileID: 919132149155446097, guid: 80d05d20ac972c49e60e7b135fdcb06b, type: 3}
+    icon: {fileID: 21300000, guid: 84cad5cfb6ffd81926659079906bbff0, type: 3}
+  - shape: 2
+    model: {fileID: 919132149155446097, guid: 2c22028701e14a8ae4b89073291b4228, type: 3}
+    icon: {fileID: 21300000, guid: 02e0373690ee0ebcb0cfa70f7bbd7179, type: 3}
+  - shape: 3
+    model: {fileID: 919132149155446097, guid: bdec0d766b7cc8d99eb3f77379dd5319, type: 3}
+    icon: {fileID: 21300000, guid: d7da3652cdaa22977ed9798a1b3b714a, type: 3}
+  - shape: 4
+    model: {fileID: 919132149155446097, guid: 8e62fea9d476075fd455a162424e8b49, type: 3}
+    icon: {fileID: 21300000, guid: 20cbd19ea1541825d07aa32fedcdffd4, type: 3}
+  - shape: 5
+    model: {fileID: 919132149155446097, guid: 337c7817e642940524416ae1e70cdef4, type: 3}
+    icon: {fileID: 21300000, guid: 2bd4982d8e6565053a3f8ff738d06dbb, type: 3}
+  - shape: 6
+    model: {fileID: 919132149155446097, guid: 53e665116648edddba6d0eedfe2c56db, type: 3}
+    icon: {fileID: 21300000, guid: 11a010a030749570225d56920f1ddce4, type: 3}
+  - shape: 7
+    model: {fileID: 919132149155446097, guid: 59a8cc1a31ba122065b674fac311eda4, type: 3}
+    icon: {fileID: 21300000, guid: 62ae9726eae737482c730e7d3dfbf9f9, type: 3}
+  - shape: 8
+    model: {fileID: 919132149155446097, guid: b1eed65050f13068fa57f6250f219b91, type: 3}
+    icon: {fileID: 21300000, guid: c810b4fc0e2a1b1b5c6c8090fe07bee8, type: 3}
+  - shape: 9
+    model: {fileID: 919132149155446097, guid: 5b18221d9e93fdbdec2ab6f6f4a9120c, type: 3}
+    icon: {fileID: 21300000, guid: 9ed8db9698d0da37cb5744ba02298bde, type: 3}
+  - shape: 10
+    model: {fileID: 919132149155446097, guid: 426dba047d8649509c062f9ce72cf093, type: 3}
+    icon: {fileID: 0}
+  sparkMaterial: {fileID: 2100000, guid: de439b34481c0022a0292a473c74d1eb, type: 2}

@@ -91,6 +91,11 @@ namespace MestreDoPC
                 SaveManager.Instance.MarkMissionCompleted(Mission.id);
             }
 
+            PowerSequence.Play(LastResult.success, OpenResult);
+        }
+
+        private static void OpenResult()
+        {
             if (SceneLoader.Instance != null) SceneLoader.Instance.Load(SceneNames.Evaluation);
             else SceneManager.LoadScene(SceneNames.Evaluation);
         }

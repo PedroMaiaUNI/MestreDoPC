@@ -20,7 +20,6 @@ namespace MestreDoPC
         public PartView Installed { get; private set; }
 
         private GameObject hologram;       // slot principal (no armazenamento: o M.2)
-        private Vector3 closedScale;
         private GameObject sataHologram;   // só existe se sataSnapPoint estiver preenchido
 
         private void OnEnable() => all.Add(this);
@@ -30,22 +29,32 @@ namespace MestreDoPC
         {
             if (snapPoint == null) snapPoint = transform;
 
-            hologram = MakeHologram(snapPoint);
-            if (category == ComponentCategory.Case) hologram.transform.localScale = PartFactory.OpenCaseScale;
+            hologram = MakeHologram(snapPoint, HologramShape());
             if (category == ComponentCategory.Storage && sataSnapPoint != null)
             {
-                hologram.transform.localScale = PartFactory.NvmeScale;   // o M.2 é menor que a baia
-                sataHologram = MakeHologram(sataSnapPoint);
+                sataHologram = MakeHologram(sataSnapPoint, PartShape.SsdSata);
             }
         }
 
-        private GameObject MakeHologram(Transform parent)
+        private PartShape HologramShape() => category switch
         {
-            var h = PartFactory.CreateVisual(category);
+            ComponentCategory.Case => PartShape.CaseOpen,
+            ComponentCategory.Storage when sataSnapPoint != null => PartShape.SsdNvme,
+            _ => PartModelLibrarySO.ShapeOf(category)
+        };
+
+        private GameObject MakeHologram(Transform parent, PartShape shape)
+        {
+            var h = PartFactory.CreateVisual(shape);
             h.name = "Hologram";
             foreach (var c in h.GetComponents<Collider>()) Destroy(c);
             if (hologramMaterial != null)
-                h.GetComponent<Renderer>().sharedMaterial = hologramMaterial;
+                foreach (var r in h.GetComponentsInChildren<Renderer>())
+                {
+                    var all = new Material[r.sharedMaterials.Length];
+                    for (int i = 0; i < all.Length; i++) all[i] = hologramMaterial;
+                    r.sharedMaterials = all;
+                }
 
             h.transform.SetParent(parent, false);
             h.transform.localPosition = Vector3.zero;
@@ -73,21 +82,18 @@ namespace MestreDoPC
             if (sataHologram != null) sataHologram.SetActive(show && sata);
         }
 
-        public void Place(PartView part)
+        public void Place(PartView part, bool animate = true)
         {
             Installed = part;
             part.CurrentSlot = this;
             part.InstallCount++;
 
-            // Placeholder do gabinete: caixa na bandeja, bandeja aberta quando instalado.
-            if (category == ComponentCategory.Case && part.Data.prefab == null)
-            {
-                closedScale = part.transform.localScale;
-                part.transform.localScale = PartFactory.OpenCaseScale;
-            }
+            part.SetOpen(true);
+            Vector3 from = part.Motion.VisiblePosition;
 
             var t = SnapFor(part);
             part.transform.SetPositionAndRotation(t.position, t.rotation);
+            if (animate) part.Motion.GlideFrom(from, 0.16f, true);
 
             hologram.SetActive(false);
             if (sataHologram != null) sataHologram.SetActive(false);
@@ -96,8 +102,7 @@ namespace MestreDoPC
         public void Clear()
         {
             if (Installed == null) return;
-            if (category == ComponentCategory.Case && Installed.Data.prefab == null)
-                Installed.transform.localScale = closedScale;
+            Installed.SetOpen(false);
             Installed.CurrentSlot = null;
             Installed = null;
         }

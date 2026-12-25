@@ -98,7 +98,7 @@ namespace MestreDoPC
 
         public void ForceInstall(PartSlot slot, PartView part)
         {
-            slot.Place(part);
+            slot.Place(part, false);
             Rebuild();
         }
 

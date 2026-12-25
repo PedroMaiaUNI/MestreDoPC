@@ -34,9 +34,11 @@ namespace MestreDoPC
                 layout.minHeight = layout.preferredHeight = heightWithDescription;
             }
 
-            if (data.icon != null)
+            var icon = PartModelLibrarySO.IconOf(data);
+            if (icon != null)
             {
-                iconImage.sprite = data.icon;
+                iconImage.sprite = icon;
+                iconImage.preserveAspect = true;
                 iconImage.color = Color.white;
                 iconLabel.gameObject.SetActive(false);
             }

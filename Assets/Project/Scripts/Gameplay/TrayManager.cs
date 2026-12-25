@@ -28,13 +28,22 @@ namespace MestreDoPC
                 rowIndex++;
             }
 
-            var pos = origin.position + new Vector3(-rowWidth * 0.5f + cursorX + w * 0.5f, 0f, -rowIndex * rowSpacing);
+            var pos = NextPosition(data, w);
             view.SetHome(pos);
+            view.Motion.GlideFrom(pos + Vector3.up * 0.5f, 0.3f, true);   // cai na bandeja
 
             cursorX += w + gap;
             parts.Add(view);
             OnChanged?.Invoke();
             return view;
+        }
+
+        // A peça fica apoiada na bancada, seja qual for a altura dela.
+        private Vector3 NextPosition(ComponentDataSO data, float width)
+        {
+            var p = origin.position + new Vector3(-rowWidth * 0.5f + cursorX + width * 0.5f, 0f, -rowIndex * rowSpacing);
+            p.y = PartFactory.TrayHeight(data);
+            return p;
         }
 
         private static float WidthOf(GameObject go)
@@ -63,7 +72,7 @@ namespace MestreDoPC
                     rowIndex++;
                 }
 
-                var pos = origin.position + new Vector3(-rowWidth * 0.5f + cursorX + w * 0.5f, 0f, -rowIndex * rowSpacing);
+                var pos = NextPosition(p.Data, w);
                 p.SetHomeKeepPosition(pos);
                 if (p.CurrentSlot == null) p.SendHome();
 

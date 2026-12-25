@@ -54,6 +54,7 @@ namespace MestreDoPC
             if (r.isNewRecord) recordText.text = "Novo recorde!";
             detailsText.text = details;
             AudioManager.PlayOutcome(outcome);
+            gameObject.AddComponent<ResultEffects>().Play(outcome, titleText, recordText);
 
             StartCoroutine(CountUp(r.Total));
             StartCoroutine(ScrollToTop());

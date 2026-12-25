@@ -118,7 +118,7 @@ namespace MestreDoPC
             nameText.text = CategoryLabels.Of(category);
             descriptionText.text = CategoryInfo.Role(category);
             sheetText.text = CategoryInfo.Tip(category) + "\n\n" + PriceRange(parts) + "\n\n<color=#AAAAAA>Escolha um modelo na lista para ver a ficha técnica.</color>";
-            ShowPreview(category, null);
+            ShowPreview(category, PartModelLibrarySO.IconOf(category));
             OnCategoryChanged?.Invoke(category);
         }
 
@@ -147,7 +147,7 @@ namespace MestreDoPC
             string matches = Matches(data);
             if (matches != null) sb.AppendLine().Append(matches);
             sheetText.text = sb.ToString();
-            ShowPreview(data.Category, data.icon);
+            ShowPreview(data.Category, PartModelLibrarySO.IconOf(data));
         }
 
         private static void Row(StringBuilder sb, string label, string value)
@@ -180,7 +180,7 @@ namespace MestreDoPC
             return $"<b>{title}</b>\n{(names.Count > 0 ? string.Join(", ", names) : "Nenhum no catálogo")}";
         }
 
-        // Sem ícone definitivo: quadrado colorido com a sigla, como nos cards da loja.
+        // Sem ícone: quadrado colorido com a sigla, como nos cards da loja.
         private void ShowPreview(ComponentCategory category, Sprite icon)
         {
             previewImage.sprite = icon;
