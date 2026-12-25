@@ -50,8 +50,10 @@ namespace MestreDoPC
             }
 
             titleText.color = outcome > 0 ? Positive : outcome < 0 ? Negative : Neutral;
-            recordText.gameObject.SetActive(r.isNewRecord);
-            if (r.isNewRecord) recordText.text = "Novo recorde!";
+            string news = r.isNewRecord ? "Novo recorde!" : "";
+            if (r.unlockedLevel != null) news += (news == "" ? "" : "   ") + $"Liberado: {r.unlockedLevel}!";
+            recordText.gameObject.SetActive(news != "");
+            recordText.text = news;
             detailsText.text = details;
             AudioManager.PlayOutcome(outcome);
             gameObject.AddComponent<ResultEffects>().Play(outcome, titleText, recordText);
@@ -127,6 +129,13 @@ namespace MestreDoPC
         // Ligar nos botões (OnClick, sem parâmetro).
         public void OnReplay() => Go(SceneNames.ForMode(
             GameManager.Instance != null ? GameManager.Instance.CurrentMode : GameMode.Assembly));
+
+        // Volta ao menu já na seleção de níveis do modo e da dificuldade atuais.
+        public void OnLevels()
+        {
+            MainMenuController.OpenLevelSelect = true;
+            Go(SceneNames.MainMenu);
+        }
 
         public void OnMenu() => Go(SceneNames.MainMenu);
 

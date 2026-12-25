@@ -15,6 +15,8 @@ namespace MestreDoPC
         public int budget, spent, buildPrice;
         public float elapsedSeconds;
 
+        public string unlockedLevel;               // nível liberado por esta missão, ou null
+
         public string headline;
         public int outcome;
         public List<string> detailLines = new List<string>();

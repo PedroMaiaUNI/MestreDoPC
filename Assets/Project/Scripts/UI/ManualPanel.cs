@@ -42,10 +42,11 @@ namespace MestreDoPC
         private bool standalone;
 
         public ComponentCategory Category { get; private set; }
+        public bool Uses3DPreview { get; set; }   // a tela do Manual mostra o modelo 3D no lugar do ícone
         public bool IsOpen => window.activeSelf;
 
-        // Usado pelo ManualModelViewer para trocar o modelo 3D.
-        public event Action<ComponentCategory> OnCategoryChanged;
+        // Usado pelo ManualModelViewer para trocar o modelo 3D. Peça nula = só a categoria foi escolhida.
+        public event Action<ComponentCategory, ComponentDataSO> OnPartShown;
 
         private void Start()
         {
@@ -119,7 +120,7 @@ namespace MestreDoPC
             descriptionText.text = CategoryInfo.Role(category);
             sheetText.text = CategoryInfo.Tip(category) + "\n\n" + PriceRange(parts) + "\n\n<color=#AAAAAA>Escolha um modelo na lista para ver a ficha técnica.</color>";
             ShowPreview(category, PartModelLibrarySO.IconOf(category));
-            OnCategoryChanged?.Invoke(category);
+            OnPartShown?.Invoke(category, null);
         }
 
         private static string PriceRange(List<ComponentDataSO> parts)
@@ -148,6 +149,7 @@ namespace MestreDoPC
             if (matches != null) sb.AppendLine().Append(matches);
             sheetText.text = sb.ToString();
             ShowPreview(data.Category, PartModelLibrarySO.IconOf(data));
+            OnPartShown?.Invoke(data.Category, data);
         }
 
         private static void Row(StringBuilder sb, string label, string value)
@@ -183,6 +185,7 @@ namespace MestreDoPC
         // Sem ícone: quadrado colorido com a sigla, como nos cards da loja.
         private void ShowPreview(ComponentCategory category, Sprite icon)
         {
+            previewImage.gameObject.SetActive(!Uses3DPreview);
             previewImage.sprite = icon;
             previewImage.preserveAspect = icon != null;
             previewImage.color = icon != null ? Color.white : PartFactory.ColorOf(category);

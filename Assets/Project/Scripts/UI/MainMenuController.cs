@@ -1,10 +1,11 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 namespace MestreDoPC
 {
-    // Menu principal: Jogar > modo > dificuldade > cena do modo.
+    // Menu principal: Jogar > modo > dificuldade > nível > cena do modo.
     // Os nomes dos métodos e dos campos serializados são os mesmos da versão anterior,
     // então os OnClick e as referências do Inspector continuam valendo.
     public class MainMenuController : MonoBehaviour
@@ -13,11 +14,22 @@ namespace MestreDoPC
         [SerializeField] private GameObject mainPanel;
         [SerializeField] private GameObject modePanel;
         [SerializeField] private GameObject difficultyPanel;
+        [SerializeField] private LevelSelectPanel levelPanel;
         [SerializeField] private GameObject quitButton;
 
         [Header("Opcional: textos do painel de dificuldade que mudam conforme o modo")]
         [SerializeField] private TMP_Text difficultyTitle;                              // título do painel
         [SerializeField] private TMP_Text[] difficultyLabels = new TMP_Text[3];         // texto dos 3 botões, na ordem Fácil/Médio/Difícil
+
+        [Header("Níveis bloqueados")]
+        [SerializeField] private Button[] difficultyButtons = new Button[3];            // na ordem Fácil/Médio/Difícil
+        [SerializeField] private TMP_Text unlockHint;                                   // o que falta para abrir o próximo nível
+
+        private static readonly Color LockedText = new Color(0.45f, 0.45f, 0.48f);
+        private Color labelColor;
+
+        // Pedido pela tela de resultado: o menu abre direto na seleção de níveis.
+        public static bool OpenLevelSelect { get; set; }
 
         private void Start()
         {
@@ -32,7 +44,9 @@ namespace MestreDoPC
                 return;
             }
 
-            ShowMain();
+            if (OpenLevelSelect && GameManager.Instance != null) ShowLevels();
+            else ShowMain();
+            OpenLevelSelect = false;
 #if UNITY_WEBGL && !UNITY_EDITOR
             // Application.Quit() não faz nada no navegador: esconda o botão.
             if (quitButton != null) quitButton.SetActive(false);
@@ -46,10 +60,21 @@ namespace MestreDoPC
             if (mainPanel != null) mainPanel.SetActive(panel == mainPanel);
             if (modePanel != null) modePanel.SetActive(panel == modePanel);
             if (difficultyPanel != null) difficultyPanel.SetActive(panel == difficultyPanel);
+            if (levelPanel != null) levelPanel.gameObject.SetActive(panel == levelPanel.gameObject);
         }
 
         public void ShowMain() => Show(mainPanel);
         public void ShowModes() => Show(modePanel);
+
+        // Voltar da seleção de níveis.
+        public void ShowDifficulties() => ShowDifficultyFor(GameManager.Instance.CurrentMode);
+
+        private void ShowLevels()
+        {
+            var gm = GameManager.Instance;
+            Show(levelPanel.gameObject);
+            levelPanel.Show(gm.CurrentMode, gm.CurrentDifficulty, StartLevel);
+        }
 
         private void ShowDifficultyFor(GameMode mode)
         {
@@ -62,8 +87,15 @@ namespace MestreDoPC
             }
 
             if (difficultyTitle != null) difficultyTitle.text = title;
+            if (labelColor.a == 0f) labelColor = difficultyLabels[0].color;
             for (int i = 0; i < difficultyLabels.Length && i < 3; i++)
-                if (difficultyLabels[i] != null) difficultyLabels[i].text = DifficultyNames.Of(mode, (Difficulty)i);
+            {
+                bool open = LevelProgress.IsUnlocked(mode, (Difficulty)i);
+                difficultyLabels[i].text = DifficultyNames.Of(mode, (Difficulty)i) + (open ? "" : mode == GameMode.AIChallenge ? " (bloqueada)" : " (bloqueado)");
+                difficultyLabels[i].color = open ? labelColor : LockedText;
+                difficultyButtons[i].interactable = open;
+            }
+            unlockHint.text = LevelProgress.Hint(mode);
 
             Show(difficultyPanel);
         }
@@ -100,12 +132,21 @@ namespace MestreDoPC
             var gm = RequireGameManager();
             if (gm == null) return;
 
-            gm.CurrentDifficulty = (Difficulty)Mathf.Clamp(difficulty, 0, 2);
+            var chosen = (Difficulty)Mathf.Clamp(difficulty, 0, 2);
+            if (!LevelProgress.IsUnlocked(gm.CurrentMode, chosen)) return;
+            gm.CurrentDifficulty = chosen;
+            ShowLevels();
+        }
+
+        private void StartLevel(string missionId)
+        {
+            var gm = GameManager.Instance;
+            MissionPicker.SelectedId = missionId;
             gm.SetState(GameState.Playing);
 
             // Cada modo tem a sua cena: Montagem -> Workshop, Contra a IA -> arena da IA, Manutenção -> arena de manutenção.
             string scene = SceneNames.ForMode(gm.CurrentMode);
-            Debug.Log($"[Menu] Modo {gm.CurrentMode}, dificuldade {gm.CurrentDifficulty} -> cena {scene}");
+            Debug.Log($"[Menu] Modo {gm.CurrentMode}, dificuldade {gm.CurrentDifficulty}, missão {missionId} -> cena {scene}");
             GoTo(scene);
         }
 

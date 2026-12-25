@@ -40,7 +40,6 @@ namespace MestreDoPC
         public void OnRestart()
         {
             if (IsLoading) return;
-            MissionPicker.RepeatNext();
             Go(SceneManager.GetActiveScene().name);
         }
 

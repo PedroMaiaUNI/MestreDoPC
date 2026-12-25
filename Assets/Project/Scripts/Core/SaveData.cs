@@ -24,6 +24,7 @@ namespace MestreDoPC
         public float sfxVolume = 1f;
         public bool muted;
         public bool longMessages;   // avisos da bancada ficam mais tempo na tela
+        public bool allLevelsUnlocked;   // só para testes: menu Tools > MestreDoPC > Save
         public List<string> completedMissionIds = new List<string>();
         public List<RecordEntry> records = new List<RecordEntry>();
     }

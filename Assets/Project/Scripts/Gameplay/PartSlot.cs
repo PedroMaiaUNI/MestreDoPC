@@ -13,14 +13,12 @@ namespace MestreDoPC
         public Transform snapPoint;               // vazio = usa o próprio transform
         public Material hologramMaterial;
 
-        [Header("Só para o slot de armazenamento")]
-        [Tooltip("Onde encaixam HD e SSD SATA (baia). O snapPoint normal passa a ser o M.2 (NVMe), sobre a placa-mãe.")]
-        public Transform sataSnapPoint;
+        [Tooltip("Só para armazenamento. Marcado: baia de HD e SSD SATA. Desmarcado: slot M.2 (NVMe), na placa-mãe.")]
+        public bool sataBay;
 
         public PartView Installed { get; private set; }
 
-        private GameObject hologram;       // slot principal (no armazenamento: o M.2)
-        private GameObject sataHologram;   // só existe se sataSnapPoint estiver preenchido
+        private GameObject hologram;
 
         private void OnEnable() => all.Add(this);
         private void OnDisable() => all.Remove(this);
@@ -30,16 +28,12 @@ namespace MestreDoPC
             if (snapPoint == null) snapPoint = transform;
 
             hologram = MakeHologram(snapPoint, HologramShape());
-            if (category == ComponentCategory.Storage && sataSnapPoint != null)
-            {
-                sataHologram = MakeHologram(sataSnapPoint, PartShape.SsdSata);
-            }
         }
 
         private PartShape HologramShape() => category switch
         {
             ComponentCategory.Case => PartShape.CaseOpen,
-            ComponentCategory.Storage when sataSnapPoint != null => PartShape.SsdNvme,
+            ComponentCategory.Storage => sataBay ? PartShape.SsdSata : PartShape.SsdNvme,
             _ => PartModelLibrarySO.ShapeOf(category)
         };
 
@@ -63,24 +57,12 @@ namespace MestreDoPC
             return h;
         }
 
-        private static bool IsSata(PartView part)
-            => part != null && part.Data is StorageDataSO s && s.type != StorageType.NVMe;
+        // Categoria certa e, no armazenamento, o encaixe certo: NVMe no M.2, HD e SSD SATA na baia.
+        public bool Accepts(ComponentDataSO data)
+            => data.Category == category && (!(data is StorageDataSO s) || (s.type != StorageType.NVMe) == sataBay);
 
-        // Onde a peça encaixa: NVMe no M.2 (placa-mãe); SATA na baia.
-        public Transform SnapFor(PartView part)
-            => sataSnapPoint != null && IsSata(part) ? sataSnapPoint : snapPoint;
-
-        // NVMe fica na placa-mãe e depende dela; SATA fica na baia e não.
-        public bool RequiresMotherboardFor(PartView part)
-            => requiresMotherboard && !(sataSnapPoint != null && IsSata(part));
-
-        public void SetHighlight(bool on, PartView part = null)
-        {
-            bool show = on && Installed == null && DifficultyRules.ShowHolograms;
-            bool sata = sataSnapPoint != null && IsSata(part);
-            hologram.SetActive(show && !sata);
-            if (sataHologram != null) sataHologram.SetActive(show && sata);
-        }
+        public void SetHighlight(bool on)
+            => hologram.SetActive(on && Installed == null && DifficultyRules.ShowHolograms);
 
         public void Place(PartView part, bool animate = true)
         {
@@ -91,12 +73,10 @@ namespace MestreDoPC
             part.SetOpen(true);
             Vector3 from = part.Motion.VisiblePosition;
 
-            var t = SnapFor(part);
-            part.transform.SetPositionAndRotation(t.position, t.rotation);
+            part.transform.SetPositionAndRotation(snapPoint.position, snapPoint.rotation);
             if (animate) part.Motion.GlideFrom(from, 0.16f, true);
 
             hologram.SetActive(false);
-            if (sataHologram != null) sataHologram.SetActive(false);
         }
 
         public void Clear()

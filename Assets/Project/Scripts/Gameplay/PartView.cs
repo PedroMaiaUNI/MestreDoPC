@@ -18,6 +18,7 @@ namespace MestreDoPC
         public PartView BundledChild { get; set; }
         public bool Sellable => PurchasePrice >= 0 && !IsBundled;
         public PartMotion Motion { get; private set; }
+        public float TrayWidth { get; set; }   // largura que ocupa na bandeja
 
         private readonly List<Material> materials = new List<Material>();
         private readonly List<Color> baseColors = new List<Color>();
@@ -53,6 +54,7 @@ namespace MestreDoPC
 
         public void SendHome()
         {
+            if (TrayManager.Instance != null) HomePosition = TrayManager.Instance.HomeFor(this);
             Vector3 from = Motion.VisiblePosition;
             transform.SetPositionAndRotation(HomePosition, HomeRotation);
             Motion.GlideFrom(from, 0.25f);
@@ -81,7 +83,5 @@ namespace MestreDoPC
         }
 
         public int InstallCount { get; set; }
-
-        public void SetHomeKeepPosition(Vector3 position) => HomePosition = position;
     }
 }

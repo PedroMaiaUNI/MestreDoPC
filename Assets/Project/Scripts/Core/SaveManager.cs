@@ -7,7 +7,7 @@ namespace MestreDoPC
 {
     public class SaveManager : Singleton<SaveManager>
     {
-        private const string Key = "mestredopc.save";
+        public const string Key = "mestredopc.save";
         private const int MaxRecordsPerMission = 10;
 
         public SaveData Data { get; private set; }
@@ -63,11 +63,5 @@ namespace MestreDoPC
         public List<RecordEntry> GetRecords(string mode, string difficulty)
             => Data.records.Where(r => r.mode == mode && r.difficulty == difficulty)
                            .OrderByDescending(r => r.score).ToList();
-
-        [ContextMenu("Debug: logar save")]
-        private void DebugLog() => Debug.Log(JsonUtility.ToJson(Data, true));
-
-        [ContextMenu("Debug: apagar save")]
-        private void DebugWipe() { Data = new SaveData(); Save(); }
     }
 }

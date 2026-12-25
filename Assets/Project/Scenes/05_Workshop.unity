@@ -170,7 +170,7 @@ MonoBehaviour:
   requiresMotherboard: 0
   snapPoint: {fileID: 0}
   hologramMaterial: {fileID: 2100000, guid: d3349dacc5e7837da96e5bf914f776e8, type: 2}
-  sataSnapPoint: {fileID: 0}
+  sataBay: 0
 --- !u!1 &52694129
 GameObject:
   m_ObjectHideFlags: 0
@@ -1674,7 +1674,7 @@ MonoBehaviour:
   requiresMotherboard: 1
   snapPoint: {fileID: 0}
   hologramMaterial: {fileID: 2100000, guid: d3349dacc5e7837da96e5bf914f776e8, type: 2}
-  sataSnapPoint: {fileID: 0}
+  sataBay: 0
 --- !u!1 &624890799
 GameObject:
   m_ObjectHideFlags: 0
@@ -2123,7 +2123,7 @@ Transform:
   m_GameObject: {fileID: 747084199}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.2, z: -1}
+  m_LocalPosition: {x: -0.5, y: 0.2, z: -1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2470,7 +2470,7 @@ MonoBehaviour:
   requiresMotherboard: 1
   snapPoint: {fileID: 0}
   hologramMaterial: {fileID: 2100000, guid: d3349dacc5e7837da96e5bf914f776e8, type: 2}
-  sataSnapPoint: {fileID: 0}
+  sataBay: 0
 --- !u!1 &965004760
 GameObject:
   m_ObjectHideFlags: 0
@@ -3260,8 +3260,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1678730984}
+  - component: {fileID: 345906055}
   m_Layer: 0
-  m_Name: SataSnap
+  m_Name: Slot_SATA
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3330,7 +3331,7 @@ MonoBehaviour:
   requiresMotherboard: 0
   snapPoint: {fileID: 0}
   hologramMaterial: {fileID: 2100000, guid: d3349dacc5e7837da96e5bf914f776e8, type: 2}
-  sataSnapPoint: {fileID: 0}
+  sataBay: 0
 --- !u!1 &1855015954
 GameObject:
   m_ObjectHideFlags: 0
@@ -3379,7 +3380,7 @@ MonoBehaviour:
   requiresMotherboard: 1
   snapPoint: {fileID: 0}
   hologramMaterial: {fileID: 2100000, guid: d3349dacc5e7837da96e5bf914f776e8, type: 2}
-  sataSnapPoint: {fileID: 0}
+  sataBay: 0
 --- !u!1 &1871066918
 GameObject:
   m_ObjectHideFlags: 0
@@ -3428,7 +3429,7 @@ MonoBehaviour:
   requiresMotherboard: 1
   snapPoint: {fileID: 0}
   hologramMaterial: {fileID: 2100000, guid: d3349dacc5e7837da96e5bf914f776e8, type: 2}
-  sataSnapPoint: {fileID: 0}
+  sataBay: 0
 --- !u!1 &1920458598
 GameObject:
   m_ObjectHideFlags: 0
@@ -3745,7 +3746,7 @@ MonoBehaviour:
   requiresMotherboard: 1
   snapPoint: {fileID: 0}
   hologramMaterial: {fileID: 2100000, guid: d3349dacc5e7837da96e5bf914f776e8, type: 2}
-  sataSnapPoint: {fileID: 0}
+  sataBay: 0
 --- !u!1 &2009138952
 GameObject:
   m_ObjectHideFlags: 0
@@ -3813,6 +3814,7 @@ MonoBehaviour:
   origin: {fileID: 747084200}
   rowWidth: 3
   rowSpacing: 0.9
+  rows: 2
   gap: 0.1
 --- !u!114 &2009138957
 MonoBehaviour:
@@ -4122,7 +4124,7 @@ GameObject:
   - component: {fileID: 2145178588}
   - component: {fileID: 2145178589}
   m_Layer: 0
-  m_Name: Slot_Storage
+  m_Name: Slot_M2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4159,7 +4161,7 @@ MonoBehaviour:
   requiresMotherboard: 1
   snapPoint: {fileID: 0}
   hologramMaterial: {fileID: 2100000, guid: d3349dacc5e7837da96e5bf914f776e8, type: 2}
-  sataSnapPoint: {fileID: 1678730984}
+  sataBay: 0
 --- !u!1001 &3066915892617988501
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6312,7 +6314,7 @@ MonoBehaviour:
   requiresMotherboard: 0
   snapPoint: {fileID: 0}
   hologramMaterial: {fileID: 2100000, guid: d3349dacc5e7837da96e5bf914f776e8, type: 2}
-  sataSnapPoint: {fileID: 0}
+  sataBay: 0
 --- !u!1 &1437671202
 GameObject:
   m_ObjectHideFlags: 0
@@ -6419,6 +6421,23 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 1692975436}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &345906055
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1678730983}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 027790092f4179a62b052f2a8e5fb025, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  category: 3
+  requiresMotherboard: 0
+  snapPoint: {fileID: 0}
+  hologramMaterial: {fileID: 2100000, guid: d3349dacc5e7837da96e5bf914f776e8, type: 2}
+  sataBay: 1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

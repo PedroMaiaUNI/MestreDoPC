@@ -88,7 +88,7 @@ namespace MestreDoPC
 
             foreach (var data in list)
             {
-                var slot = PartSlot.All.FirstOrDefault(s => s.category == data.Category && s.Installed == null);
+                var slot = PartSlot.All.FirstOrDefault(s => s.Accepts(data) && s.Installed == null);
                 if (slot == null)
                 {
                     Debug.LogWarning($"[Manutenção] Sem slot livre para {data.DisplayName}.");
@@ -326,7 +326,7 @@ namespace MestreDoPC
                     budgetSpent = spent,
                     date = DateTime.Now.ToString("yyyy-MM-dd")
                 });
-                SaveManager.Instance.MarkMissionCompleted(Case.id);
+                r.unlockedLevel = LevelProgress.Complete(GameMode.Maintenance, Case.difficulty, Case.id);
             }
 
             PowerSequence.Play(success, OpenResult);

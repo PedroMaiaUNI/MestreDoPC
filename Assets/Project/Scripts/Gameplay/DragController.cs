@@ -9,10 +9,13 @@ namespace MestreDoPC
         [SerializeField] private float liftHeight = 0.6f;     // altura da peça enquanto é arrastada
         [SerializeField] private float snapDistance = 0.45f;  // raio de encaixe (plano XZ)
 
+        private const float MinSellDrag = 0.06f;   // quanto arrastar para poder devolver (parte da altura da tela)
+
         private PartView dragged;
         private Plane dragPlane;
         private Vector3 grabOffset;
         private bool lifted;
+        private Vector2 pressPoint;
 
         private void Awake()
         {
@@ -53,13 +56,15 @@ namespace MestreDoPC
             }
 
             AudioManager.Play(part.CurrentSlot != null ? Sfx.Remove : Sfx.Pick);
-            if (part.CurrentSlot != null) BuildManager.Instance.Remove(part);
+            // Na loja a peça instalada continua no PC: só sai se for devolvida.
+            if (part.CurrentSlot != null && WorkshopFlow.CanAssemble) BuildManager.Instance.Remove(part);
 
             dragged = part;
             part.Motion.SetHeld(true);
             if (SellZone.Instance != null) SellZone.Instance.BeginDrag(part);
             grabOffset = Vector3.zero;
             lifted = false;
+            pressPoint = Input.mousePosition;
             if (dragPlane.Raycast(ray, out float e))
             {
                 grabOffset = part.transform.position - ray.GetPoint(e); // evita a peça "pular" para o cursor
@@ -68,7 +73,7 @@ namespace MestreDoPC
 
             if (!WorkshopFlow.CanAssemble) return;   // na loja a peça só pode ser devolvida
             foreach (var s in PartSlot.All)
-                s.SetHighlight(s.category == part.Data.Category, part);
+                s.SetHighlight(s.Accepts(part.Data));
         }
 
         private void Drag()
@@ -94,7 +99,14 @@ namespace MestreDoPC
             foreach (var s in PartSlot.All) s.SetHighlight(false);
             if (SellZone.Instance != null) SellZone.Instance.EndDrag();
             dragged.Motion.SetHeld(false);
-            dragged.SendHome();
+            PutBack();
+        }
+
+        // Volta para onde estava: o slot, se ainda estiver instalada, ou a bandeja.
+        private void PutBack()
+        {
+            if (dragged.CurrentSlot != null) dragged.CurrentSlot.Place(dragged);
+            else dragged.SendHome();
             dragged = null;
         }
 
@@ -103,12 +115,14 @@ namespace MestreDoPC
             foreach (var s in PartSlot.All) s.SetHighlight(false);
             dragged.Motion.SetHeld(false);
 
-            bool overSell = SellZone.Instance != null && SellZone.Instance.Contains(Input.mousePosition);
+            // A zona de devolver aparece por cima da bandeja: um clique sem arrastar não pode vender a peça.
+            bool moved = Vector2.Distance(Input.mousePosition, pressPoint) > Screen.height * MinSellDrag;
+            bool overSell = moved && SellZone.Instance != null && SellZone.Instance.Contains(Input.mousePosition);
             if (SellZone.Instance != null) SellZone.Instance.EndDrag();
             if (overSell)
             {
-                if (!SellZone.Instance.TrySell(dragged)) dragged.SendHome();
-                dragged = null;
+                if (SellZone.Instance.TrySell(dragged)) dragged = null;
+                else PutBack();
                 return;
             }
 
@@ -116,8 +130,12 @@ namespace MestreDoPC
             if (target != null && !WorkshopFlow.CanAssemble)
             {
                 Say("Termine as compras e vá para a bancada para montar.");
-                dragged.SendHome();
-                dragged = null;
+                PutBack();
+                return;
+            }
+            if (dragged.CurrentSlot != null)   // na loja, solta longe do lugar dela
+            {
+                PutBack();
                 return;
             }
             if (target != null && BuildManager.Instance.TryInstall(target, dragged, out string msg))
@@ -147,11 +165,11 @@ namespace MestreDoPC
 
             foreach (var s in PartSlot.All)
             {
-                var sp = s.SnapFor(part).position;
+                var sp = s.snapPoint.position;
                 float d = Vector2.Distance(new Vector2(p.x, p.z), new Vector2(sp.x, sp.z));
                 if (d > snapDistance) continue;
 
-                if (s.category == part.Data.Category && s.Installed == null && d < dMatch) { bestMatch = s; dMatch = d; }
+                if (s.Accepts(part.Data) && s.Installed == null && d < dMatch) { bestMatch = s; dMatch = d; }
                 if (d < dAny) { bestAny = s; dAny = d; }
             }
             return bestMatch != null ? bestMatch : bestAny;

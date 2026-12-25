@@ -37,7 +37,7 @@ namespace MestreDoPC
                 case ComponentCategory.Motherboard: return "Confira: o soquete deve ser igual ao do processador, e o tipo de memória (DDR4 ou DDR5) igual ao dos módulos.";
                 case ComponentCategory.Cpu:         return "Confira: o soquete deve ser igual ao da placa-mãe. Veja também se há vídeo integrado e se o cooler acompanha.";
                 case ComponentCategory.Ram:         return "Confira: o tipo (DDR4 ou DDR5) deve ser o da placa-mãe. Use módulos iguais.";
-                case ComponentCategory.Storage:     return "Confira: a capacidade pedida pelo cliente. O NVMe encaixa na placa-mãe; HD e SSD SATA vão na baia.";
+                case ComponentCategory.Storage:     return "Confira: a capacidade pedida pelo cliente. O NVMe encaixa na placa-mãe; HD e SSD SATA vão na baia. Dá para usar um de cada, e as capacidades se somam.";
                 case ComponentCategory.Gpu:         return "Confira: a memória de vídeo pedida pelo cliente e se a fonte aguenta o consumo.";
                 case ComponentCategory.Psu:         return "Confira: some o consumo do processador e da placa de vídeo, mais 80 W do restante, e deixe 25% de folga.";
                 case ComponentCategory.Cooler:      return "Confira: deve aceitar o soquete da placa-mãe e dissipar pelo menos o consumo (TDP) do processador.";

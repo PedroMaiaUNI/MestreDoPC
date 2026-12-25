@@ -35,6 +35,7 @@ namespace MestreDoPC
         private readonly Dictionary<ComponentCategory, Button> tabs = new Dictionary<ComponentCategory, Button>();
 
         private ManualPanel manual;
+        private int partCount;
 
         private void Start()
         {
@@ -60,6 +61,7 @@ namespace MestreDoPC
 
             BudgetManager.Instance.OnChanged += RefreshAffordability;
             BuildManager.Instance.OnBuildChanged += HandleBuildChanged;
+            TrayManager.Instance.OnChanged += HandleTrayChanged;
             ShowCategory(ComponentCategory.Motherboard);
             window.SetActive(false);
         }
@@ -68,6 +70,7 @@ namespace MestreDoPC
         {
             if (BudgetManager.Instance != null) BudgetManager.Instance.OnChanged -= RefreshAffordability;
             if (BuildManager.Instance != null) BuildManager.Instance.OnBuildChanged -= HandleBuildChanged;
+            if (TrayManager.Instance != null) TrayManager.Instance.OnChanged -= HandleTrayChanged;
         }
 
         public bool IsOpen => window.activeSelf;
@@ -133,7 +136,17 @@ namespace MestreDoPC
                     ShowCategory((ComponentCategory)i);
         }
 
-        private void HandleBuildChanged(PcBuild build, CompatibilityReport report)
+        private void HandleBuildChanged(PcBuild build, CompatibilityReport report) => RefreshFit();
+
+        // Devolver uma peça pode liberar outras no filtro "Só compatíveis". Comprar não muda a categoria aberta.
+        private void HandleTrayChanged()
+        {
+            int count = TrayManager.Instance.Parts.Count;
+            if (count < partCount) RefreshFit();
+            partCount = count;
+        }
+
+        private void RefreshFit()
         {
             if (window.activeSelf && DifficultyRules.ShowShopFilters && onlyFitting) ShowCategory(current);
         }
@@ -210,8 +223,13 @@ namespace MestreDoPC
                 if (c != null) c.Refresh(BudgetManager.Instance.CanAfford(c.Data.price));
         }
 
+        private static bool IsMatchOver =>
+            (MissionSession.Instance != null && MissionSession.Instance.Finished) ||
+            (MaintenanceSession.Instance != null && MaintenanceSession.Instance.Finished);
+
         private void OnBuy(ComponentDataSO data)
         {
+            if (IsMatchOver) return;
             if (!BudgetManager.Instance.CanAfford(data.price))
             {
                 Say("Orçamento insuficiente.");

@@ -88,7 +88,9 @@ namespace MestreDoPC
                     budgetSpent = BudgetManager.Instance.Spent,
                     date = DateTime.Now.ToString("yyyy-MM-dd")
                 });
-                SaveManager.Instance.MarkMissionCompleted(Mission.id);
+                // Contra a IA, ligar o PC não basta: a missão só conta como concluída se o jogador vencer.
+                if (Mission.mode != GameMode.AIChallenge || LastResult.outcome > 0)
+                    LastResult.unlockedLevel = LevelProgress.Complete(Mission.mode, Mission.difficulty, Mission.id);
             }
 
             PowerSequence.Play(LastResult.success, OpenResult);

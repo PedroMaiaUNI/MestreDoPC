@@ -35,6 +35,15 @@ namespace MestreDoPC
             return view;
         }
 
+        // Modelo do Manual: o mesmo visual da bancada, sem a lógica da peça. Sem peça, mostra o padrão da categoria.
+        public static GameObject CreatePreview(ComponentCategory category, ComponentDataSO data)
+        {
+            if (data == null) return CreateVisual(PartModelLibrarySO.ShapeOf(category));
+            var visual = CreateVisual(PartModelLibrarySO.ShapeOf(data), data.prefab);
+            TintAccents(visual, BrandColor(data.brand));
+            return visual;
+        }
+
         // Visual de um formato, com a base apoiada e o tamanho ajustado à bancada (usado pelas peças E pelos hologramas).
         // Sem modelo na biblioteca, vira um bloco colorido.
         public static GameObject CreateVisual(PartShape shape, GameObject modelOverride = null)
@@ -83,9 +92,9 @@ namespace MestreDoPC
             box.center = new Vector3(b.center.x, -rest + height * 0.5f, b.center.z);
         }
 
-        private static Bounds BoundsOf(GameObject go)
+        public static Bounds BoundsOf(GameObject go)
         {
-            var renderers = go.GetComponentsInChildren<Renderer>(true);
+            var renderers = go.GetComponentsInChildren<Renderer>();
             if (renderers.Length == 0) return new Bounds(go.transform.position, Vector3.one * 0.2f);
             var b = renderers[0].bounds;
             for (int i = 1; i < renderers.Length; i++) b.Encapsulate(renderers[i].bounds);

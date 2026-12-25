@@ -26,13 +26,24 @@ namespace MestreDoPC
             if (slot.category != part.Data.Category)
             { reason = "Essa peça não encaixa nesse slot."; return false; }
 
+            if (!slot.Accepts(part.Data))
+            {
+                reason = slot.sataBay ? "O SSD NVMe encaixa no slot M.2 da placa-mãe." : "HD e SSD SATA encaixam na baia, ao lado da placa-mãe.";
+                return false;
+            }
+
             if (slot.Installed != null)
-            { reason = "Esse slot já está ocupado."; return false; }
+            {
+                reason = slot.category == ComponentCategory.Storage
+                    ? (slot.sataBay ? "A baia SATA já está ocupada." : "O slot M.2 já está ocupado.")
+                    : "Esse slot já está ocupado.";
+                return false;
+            }
 
             if (UsesCase && slot.category != ComponentCategory.Case && !HasInstalled<CaseDataSO>())
             { reason = "Instale o gabinete primeiro."; return false; }
 
-            if (slot.RequiresMotherboardFor(part) && !HasInstalled<MotherboardDataSO>())
+            if (slot.requiresMotherboard && !HasInstalled<MotherboardDataSO>())
             { reason = "Instale a placa-mãe primeiro."; return false; }
 
             if (part.Data is RamDataSO ram)
@@ -120,7 +131,7 @@ namespace MestreDoPC
             {
                 foreach (var s in PartSlot.All)
                 {
-                    if (s.Installed == null || !s.RequiresMotherboardFor(s.Installed)) continue;
+                    if (s.Installed == null || !s.requiresMotherboard) continue;
                     var dependent = s.Installed;
                     s.Clear();
                     dependent.SetFeedback(PartFeedback.None);
