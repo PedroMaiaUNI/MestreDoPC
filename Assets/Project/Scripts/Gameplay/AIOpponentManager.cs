@@ -97,24 +97,31 @@ namespace MestreDoPC
             var ai = ScoreCalculator.Calculate(mission, aiBuild, report, aiBuild.TotalPrice, aiTime, 0);
             int aiScore = Mathf.RoundToInt(ai.Total * performance); // erros de execução simulados do perfil
 
-            if (player.Total > aiScore) player.headline = $"Você venceu a {profile.displayName}!";
-            else if (player.Total < aiScore) player.headline = $"A {profile.displayName} venceu desta vez";
+            // Sem cumprir a missão não há vitória nem empate, qualquer que seja a nota da IA.
+            if (!player.success) player.outcome = -1;
+            else player.outcome = player.Total.CompareTo(aiScore);
+
+            if (player.outcome > 0) player.headline = $"Você venceu a {profile.displayName}!";
+            else if (player.outcome < 0) player.headline = $"A {profile.displayName} venceu desta vez";
             else player.headline = "Empate!";
-            player.outcome = player.Total > aiScore ? 1 : (player.Total < aiScore ? -1 : 0);
 
             var lines = player.detailLines;
             lines.Clear();
             if (!player.success)
                 lines.Add(player.timedOut ? "O tempo acabou antes de você ligar o PC: sua montagem não pontua."
+                        : player.RequestUnmet ? "Seu PC liga, mas não atende a tudo o que foi pedido: sua montagem não pontua."
                                           : "Seu PC não ligou: sua montagem não pontua.");
             lines.Add($"Você: {player.Total} pts   |   {profile.displayName}: {aiScore} pts");
             lines.Add($"Tempo: você {Fmt(player.elapsedSeconds)}   |   IA {Fmt(aiTime)}");
             lines.Add($"Montagem: você R$ {player.buildPrice:N0}   |   IA R$ {aiBuild.TotalPrice:N0}   (orçamento R$ {mission.budget:N0})");
+            if (player.bootable)
+                lines.Add($"Desempenho para {ClientWishes.NameOf(mission.purpose)}: você {player.performance.index}   |   IA {ai.performance.index}   (de 100)");
             lines.Add($"A IA somaria {ai.Total} pts em teoria e aproveitou {performance:P0} por erros de execução.");
             lines.Add("");
             lines.Add("Seu desempenho:");
             lines.Add($"   Compatibilidade: {player.compatibilityScore} / {ScoreCalculator.MaxCompatibility}");
             lines.Add($"   Requisitos: {player.requirementsScore} / {ScoreCalculator.MaxRequirements}");
+            lines.Add($"   Desempenho esperado: {player.performanceScore} / {ScoreCalculator.MaxPerformance}");
             lines.Add($"   Orçamento: {player.budgetScore} / {ScoreCalculator.MaxBudget}");
             lines.Add($"   Tempo: {player.timeScore} / {ScoreCalculator.MaxTime}");
             if (player.penalty > 0) lines.Add($"   Penalidade por tentativas erradas: -{player.penalty}");

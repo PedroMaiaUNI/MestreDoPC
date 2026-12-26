@@ -28,3 +28,5 @@ MonoBehaviour:
   bundledCooler: {fileID: 11400000, guid: 362531cde0948f29e8f355ed87ee3653, type: 2}
   integratedGpuName: Radeon Graphics (RDNA 2)
   integratedVramGB: 1
+  performance: 78
+  integratedPerformance: 5

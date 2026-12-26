@@ -74,7 +74,8 @@ namespace MestreDoPC
             LastResult.timedOut = timedOut;
             if (timedOut) LastResult.Fail();   // tempo esgotado é sempre falha, mesmo com o PC completo
             OnResultReady?.Invoke(LastResult);
-            AudioManager.Play(LastResult.success ? Sfx.PowerOn : Sfx.PowerFail);
+            bool powersOn = LastResult.bootable && !timedOut;   // liga mesmo quando não atende ao pedido do cliente
+            AudioManager.Play(powersOn ? Sfx.PowerOn : Sfx.PowerFail);
 
             if (SaveManager.Instance != null && LastResult.success)
             {
@@ -93,7 +94,7 @@ namespace MestreDoPC
                     LastResult.unlockedLevel = LevelProgress.Complete(Mission.mode, Mission.difficulty, Mission.id);
             }
 
-            PowerSequence.Play(LastResult.success, OpenResult);
+            PowerSequence.Play(powersOn, OpenResult);
         }
 
         private static void OpenResult()

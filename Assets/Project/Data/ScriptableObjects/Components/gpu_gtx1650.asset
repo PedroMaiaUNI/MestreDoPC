@@ -21,3 +21,4 @@ MonoBehaviour:
   prefab: {fileID: 0}
   tdp: 75
   vramGB: 4
+  performance: 22

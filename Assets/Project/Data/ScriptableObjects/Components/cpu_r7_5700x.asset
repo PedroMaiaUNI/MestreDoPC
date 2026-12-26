@@ -24,3 +24,5 @@ MonoBehaviour:
   cores: 8
   threads: 16
   hasIntegratedGraphics: 0
+  performance: 77
+  integratedPerformance: 0

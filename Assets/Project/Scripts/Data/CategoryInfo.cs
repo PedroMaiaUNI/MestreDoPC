@@ -3,6 +3,31 @@ namespace MestreDoPC
     // Explicação de cada categoria. Usada na loja (níveis com ajuda) e no Manual de Peças.
     public static class CategoryInfo
     {
+        // Introdução da primeira encomenda (GDD 4.1.2): uma página por peça, na ordem em que são montadas.
+        public static Slide[] IntroSlides()
+        {
+            var order = new[]
+            {
+                ComponentCategory.Case, ComponentCategory.Motherboard, ComponentCategory.Cpu, ComponentCategory.Cooler,
+                ComponentCategory.Ram, ComponentCategory.Storage, ComponentCategory.Gpu, ComponentCategory.Psu
+            };
+            var slides = new Slide[order.Length + 1];
+            slides[0] = new Slide
+            {
+                title = "Antes da primeira encomenda",
+                text = "Um computador é um conjunto de peças que precisam combinar entre si. Conheça cada uma delas e o que conferir na hora da compra.\n" +
+                       "<color=#8FB8E8>Não precisa decorar: a loja repete essas dicas, e o Manual de Peças fica disponível durante a partida.</color>"
+            };
+            for (int i = 0; i < order.Length; i++)
+                slides[i + 1] = new Slide
+                {
+                    title = CategoryLabels.Of(order[i]),
+                    text = $"{Role(order[i])}\n<color=#8FB8E8>{Tip(order[i])}</color>",
+                    image = PartModelLibrarySO.IconOf(order[i])
+                };
+            return slides;
+        }
+
         // O que a peça faz.
         public static string Role(ComponentCategory c)
         {
@@ -40,7 +65,7 @@ namespace MestreDoPC
                 case ComponentCategory.Storage:     return "Confira: a capacidade pedida pelo cliente. O NVMe encaixa na placa-mãe; HD e SSD SATA vão na baia. Dá para usar um de cada, e as capacidades se somam.";
                 case ComponentCategory.Gpu:         return "Confira: a memória de vídeo pedida pelo cliente e se a fonte aguenta o consumo.";
                 case ComponentCategory.Psu:         return "Confira: some o consumo do processador e da placa de vídeo, mais 80 W do restante, e deixe 25% de folga.";
-                case ComponentCategory.Cooler:      return "Confira: deve aceitar o soquete da placa-mãe e dissipar pelo menos o consumo (TDP) do processador.";
+                case ComponentCategory.Cooler:      return "Confira: deve aceitar o soquete da placa-mãe e dissipar pelo menos o consumo (TDP) do processador. Se o seu processador veio com cooler, não precisa comprar outro.";
                 case ComponentCategory.Case:        return "Confira: o formato da placa-mãe (ATX, MicroATX ou MiniITX) precisa caber no gabinete.";
                 default:                            return "";
             }

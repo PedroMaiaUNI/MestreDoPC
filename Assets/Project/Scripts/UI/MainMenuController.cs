@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -25,11 +26,17 @@ namespace MestreDoPC
         [SerializeField] private Button[] difficultyButtons = new Button[3];            // na ordem Fácil/Médio/Difícil
         [SerializeField] private TMP_Text unlockHint;                                   // o que falta para abrir o próximo nível
 
+        [Header("História")]
+        [SerializeField] private SlidesPanel storyPanel;
+        [SerializeField] private StoryDataSO story;
+
         private static readonly Color LockedText = new Color(0.45f, 0.45f, 0.48f);
         private Color labelColor;
 
         // Pedido pela tela de resultado: o menu abre direto na seleção de níveis.
         public static bool OpenLevelSelect { get; set; }
+        // Pedido pelas Opções: o menu abre contando a história de novo.
+        public static bool ReplayStory { get; set; }
 
         private void Start()
         {
@@ -47,6 +54,7 @@ namespace MestreDoPC
             if (OpenLevelSelect && GameManager.Instance != null) ShowLevels();
             else ShowMain();
             OpenLevelSelect = false;
+            ShowPendingStory();
 #if UNITY_WEBGL && !UNITY_EDITOR
             // Application.Quit() não faz nada no navegador: esconda o botão.
             if (quitButton != null) quitButton.SetActive(false);
@@ -65,6 +73,39 @@ namespace MestreDoPC
 
         public void ShowMain() => Show(mainPanel);
         public void ShowModes() => Show(modePanel);
+
+        // Botão Jogar: na primeira vez, conta a história antes da seleção de modo.
+        public void OnPlay()
+        {
+            var save = SaveManager.Instance;
+            if (save == null || save.Data.storySeen) { ShowModes(); return; }
+            storyPanel.Show(story.opening, "Começar", () =>
+            {
+                save.Data.storySeen = true;
+                save.Save();
+                ShowModes();
+            });
+        }
+
+        private void ShowPendingStory()
+        {
+            var save = SaveManager.Instance;
+            if (save == null) return;
+
+            if (ReplayStory)
+            {
+                ReplayStory = false;
+                var pages = new List<Slide>(story.opening);
+                if (save.Data.endingSeen) pages.AddRange(story.ending);
+                storyPanel.Show(pages, "Fechar");
+            }
+            else if (!save.Data.endingSeen && LevelProgress.IsMaster)
+            {
+                save.Data.endingSeen = true;
+                save.Save();
+                storyPanel.Show(story.ending, "Continuar");
+            }
+        }
 
         // Voltar da seleção de níveis.
         public void ShowDifficulties() => ShowDifficultyFor(GameManager.Instance.CurrentMode);

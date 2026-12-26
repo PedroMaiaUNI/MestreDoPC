@@ -7,10 +7,11 @@ namespace MestreDoPC
     public static class ScoreCalculator
     {
         public const int MaxCompatibility = 400;
-        public const int MaxRequirements = 300;
+        public const int MaxRequirements = 100;
+        public const int MaxPerformance = 200;
         public const int MaxBudget = 200;
         public const int MaxTime = 100;
-        public const int MaxTotal = MaxCompatibility + MaxRequirements + MaxBudget + MaxTime;
+        public const int MaxTotal = MaxCompatibility + MaxRequirements + MaxPerformance + MaxBudget + MaxTime;
         public const int PenaltyPerWrongAttempt = 25;
 
         public static EvaluationResult Calculate(MissionDataSO m, PcBuild b, CompatibilityReport report,
@@ -34,8 +35,6 @@ namespace MestreDoPC
             int warnings = report.Issues.Count(i => i.Severity == IssueSeverity.Warning);
             r.compatibilityScore = Mathf.Max(0, MaxCompatibility - warnings * 50);
 
-            r.success = true;
-
             // Pedido do cliente: requisitos técnicos valem 2/3; finalidade e preferências, 1/3.
             var reqs = CheckRequirements(m, b);
             int ok = reqs.Count(x => x.ok);
@@ -45,6 +44,11 @@ namespace MestreDoPC
             r.requirementsScore = Mathf.RoundToInt(MaxRequirements * (reqShare * 2f + wishShare) / 3f);
             foreach (var x in wishes) if (!x.ok) r.unmetRequirements.Add(x.label);
             foreach (var x in reqs) if (!x.ok) r.unmetRequirements.Add(x.label);
+
+            // Desempenho: nota cheia para quem chega perto do melhor possível com o orçamento da missão.
+            r.performance = PerformanceEstimator.Of(b, m.purpose);
+            float target = m.performanceTarget > 0 ? m.performanceTarget : 100f;
+            r.performanceScore = Mathf.RoundToInt(MaxPerformance * Mathf.Clamp01(r.performance.index / target));
 
             // Orçamento: premia usar bem a verba e não desperdiçar peças compradas e não instaladas.
             // Cliente que pediu economia não perde pontos por sobrar dinheiro.
@@ -59,6 +63,10 @@ namespace MestreDoPC
                 : MaxTime;
 
             r.penalty = wrongAttempts * PenaltyPerWrongAttempt;
+
+            // O PC liga, mas faltou algo que o cliente pediu (requisito, finalidade ou preferência): missão perdida.
+            r.success = r.unmetRequirements.Count == 0;
+            if (!r.success) r.Fail();
             return r;
         }
 

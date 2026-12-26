@@ -44,7 +44,8 @@ namespace MestreDoPC
             else                              // Montagem
             {
                 titleText.text = r.success ? "PC montado com sucesso!"
-                               : r.timedOut ? "O tempo acabou" : "O PC não ligou";
+                               : r.timedOut ? "O tempo acabou"
+                               : r.RequestUnmet ? "Missão fracassada" : "O PC não ligou";
                 outcome = r.success ? 1 : -1;
                 details = BuildAssemblyDetails(r);
             }
@@ -99,15 +100,27 @@ namespace MestreDoPC
             if (!r.success)
             {
                 sb.AppendLine(r.timedOut ? "Missão falhou: o tempo acabou antes de você ligar o PC."
+                            : r.RequestUnmet ? "O PC liga, mas não atende a tudo o que o cliente pediu. Por isso a missão não pontua."
                                          : "Missão falhou: o PC não ligou.");
                 sb.AppendLine();
             }
             sb.AppendLine("<b>Pontuação</b>");
             sb.AppendLine(Row("Compatibilidade", r.compatibilityScore, ScoreCalculator.MaxCompatibility));
             sb.AppendLine(Row("Pedido do cliente", r.requirementsScore, ScoreCalculator.MaxRequirements));
+            sb.AppendLine(Row("Desempenho esperado", r.performanceScore, ScoreCalculator.MaxPerformance));
             sb.AppendLine(Row("Uso do orçamento", r.budgetScore, ScoreCalculator.MaxBudget));
             sb.AppendLine(Row("Tempo", r.timeScore, ScoreCalculator.MaxTime));
             if (r.penalty > 0) sb.AppendLine(Row("Tentativas erradas", $"-{r.penalty}"));
+
+            if (r.bootable)
+            {
+                var p = r.performance;
+                sb.AppendLine();
+                sb.AppendLine("<b>Desempenho esperado</b>");
+                sb.AppendLine(Row($"Para {ClientWishes.NameOf(p.purpose)}", $"{p.index} de 100"));
+                sb.AppendLine(PerformanceEstimator.Describe(p.purpose, p.index));
+                sb.AppendLine($"O que mais limita este PC: {p.weakest}.");
+            }
 
             if (r.unmetRequirements.Count > 0)
             {

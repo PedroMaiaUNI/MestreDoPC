@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc8ec881fdfac3f7697317866c035b2d, type: 3}
+  m_Name: STORY
+  m_EditorClassIdentifier: 
+  opening:
+  - title: "Uma paix\xE3o que virou plano"
+    text: "Voc\xEA sempre foi a pessoa que a fam\xEDlia chama quando o computador para. De tanto abrir gabinetes por curiosidade, tomou gosto pela coisa. Agora decidiu: vai viver disso."
+    image: {fileID: 21300000, guid: 7631940d2c52fa6cd75368441838c3eb, type: 3}
+  - title: A sua oficina
+    text: "Com as economias guardadas, voc\xEA abriu a pr\xF3pria oficina: uma bancada, algumas ferramentas e uma boa loja de pe\xE7as a um clique. Os primeiros clientes j\xE1 est\xE3o chegando. Cada um precisa de um PC diferente, e cada um tem um or\xE7amento."
+    image: {fileID: 21300000, guid: 88b6f530bf174a77a590b70c7461e485, type: 3}
+  - title: Quem tem pressa
+    text: "Nem todo mundo quer um PC novo. Alguns s\xF3 precisam que o antigo volte a funcionar, e r\xE1pido. Na manuten\xE7\xE3o, voc\xEA descobre o defeito e resolve antes que o tempo acabe."
+    image: {fileID: 21300000, guid: 51075069b544560cc3f43e7c00598e86, type: 3}
+  - title: Os rivais
+    text: "A not\xEDcia da oficina chegou \xE0s IAs montadoras: a Amadora, a T\xE9cnica e a Mestre. Elas montam contra o rel\xF3gio e contra o or\xE7amento. Ven\xE7a as tr\xEAs e ningu\xE9m mais vai duvidar de quem \xE9 o Mestre do PC."
+    image: {fileID: 21300000, guid: 32eda036864fcff255a26fa4a99c84f7, type: 3}
+  ending:
+  - title: A oficina cresceu
+    text: "As encomendas mais exigentes, os consertos mais dif\xEDceis e at\xE9 a IA Mestre: voc\xEA passou por tudo. A oficina que come\xE7ou com uma \xFAnica bancada virou refer\xEAncia na cidade."
+    image: {fileID: 21300000, guid: 88b6f530bf174a77a590b70c7461e485, type: 3}
+  - title: Mestre do PC
+    text: "O t\xEDtulo agora \xE9 seu. Mas o telefone j\xE1 est\xE1 tocando de novo, e sempre h\xE1 mais um cliente esperando pelo PC certo."
+    image: {fileID: 21300000, guid: 7631940d2c52fa6cd75368441838c3eb, type: 3}

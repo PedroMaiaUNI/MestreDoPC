@@ -35,12 +35,13 @@ namespace MestreDoPC
         public static void ClearProgress()
         {
             if (!EditorUtility.DisplayDialog("Apagar progresso",
-                "Apaga missões concluídas, recordes e níveis liberados. As opções de som ficam. Não dá para desfazer.", "Apagar", "Cancelar")) return;
+                "Apaga missões concluídas, recordes e níveis liberados, e a história volta a aparecer. As opções de som ficam. Não dá para desfazer.", "Apagar", "Cancelar")) return;
             Change(d =>
             {
                 d.completedMissionIds.Clear();
                 d.records.Clear();
                 d.allLevelsUnlocked = false;
+                d.storySeen = d.endingSeen = d.partsIntroSeen = false;
             });
             Debug.Log("[Save] Progresso e recordes apagados.");
         }

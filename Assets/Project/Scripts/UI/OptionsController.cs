@@ -21,6 +21,12 @@ namespace MestreDoPC
             RefreshMessagesLabel();
         }
 
+        public void OnReplayStory()
+        {
+            MainMenuController.ReplayStory = true;
+            OnMainMenu();
+        }
+
         public void OnMainMenu()
         {
             if (SceneLoader.Instance != null) SceneLoader.Instance.Load(SceneNames.MainMenu);

@@ -27,3 +27,5 @@ MonoBehaviour:
   threads: 8
   hasIntegratedGraphics: 0
   bundledCooler: {fileID: 11400000, guid: e4473bb21c9ec6af78fb29364dd110a1, type: 2}
+  performance: 41
+  integratedPerformance: 0

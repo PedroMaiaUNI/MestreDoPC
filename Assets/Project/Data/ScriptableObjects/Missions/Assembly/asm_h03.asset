@@ -25,3 +25,4 @@ MonoBehaviour:
   minGpuVramGB: 16
   purpose: 1
   preferences: 0200000003000000
+  performanceTarget: 95

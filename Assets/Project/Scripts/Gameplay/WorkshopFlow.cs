@@ -17,6 +17,10 @@ namespace MestreDoPC
         [SerializeField] private TMP_Text briefingTitle;
         [SerializeField] private TMP_Text briefingText;
 
+        [Header("Introdução das peças: só na Oficina, nível inicial")]
+        [SerializeField] private SlidesPanel introPanel;
+        [SerializeField] private GameObject introButton;       // rever as explicações
+
         public WorkshopPhase Phase { get; private set; } = WorkshopPhase.Briefing;
 
         // Sem o componente na cena (Manutenção), tudo é permitido.
@@ -42,12 +46,24 @@ namespace MestreDoPC
 
             var m = session.Mission;
             briefingTitle.text = m.title;
-            string text = $"{m.clientBrief}\n\n{ClientWishes.Summary(m)}";
+            string text = $"{m.clientBrief}\n\n{ClientWishes.Summary(m)}\n\nA missão só é cumprida se o PC atender a tudo o que foi pedido.";
             if (DifficultyRules.ShowLiveIssues)
-                text += "\n\n<color=#8FB8E8>Como funciona: 1) compre na loja uma peça de cada tipo; 2) vá para a bancada e arraste cada peça até o lugar dela, " +
+                text += "\n\n<color=#8FB8E8>Como funciona: 1) compre as peças na loja. Se o processador tiver vídeo integrado, a placa de vídeo é opcional, e muitos já trazem o cooler; 2) vá para a bancada e arraste cada peça até o lugar dela, " +
                         "começando pelo gabinete e pela placa-mãe; 3) ligue o PC.</color>";
             briefingText.text = text;
+
+            if (introPanel == null) return;
+            bool beginner = m.mode == GameMode.Assembly && m.difficulty == Difficulty.Easy;
+            introButton.SetActive(beginner);
+            var save = SaveManager.Instance;
+            if (!beginner || save == null || save.Data.partsIntroSeen) return;
+            save.Data.partsIntroSeen = true;
+            save.Save();
+            OnShowIntro();
         }
+
+        // Botão "Conhecer as peças".
+        public void OnShowIntro() => introPanel.Show(CategoryInfo.IntroSlides(), "Ver encomenda");
 
         // Botão "Aceitar encomenda".
         public void OnAccept()

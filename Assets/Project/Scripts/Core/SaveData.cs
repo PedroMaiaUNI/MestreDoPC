@@ -25,6 +25,8 @@ namespace MestreDoPC
         public bool muted;
         public bool longMessages;   // avisos da bancada ficam mais tempo na tela
         public bool allLevelsUnlocked;   // só para testes: menu Tools > MestreDoPC > Save
+        public bool storySeen, endingSeen;   // história: abertura e final
+        public bool partsIntroSeen;          // introdução das peças, na primeira montagem
         public List<string> completedMissionIds = new List<string>();
         public List<RecordEntry> records = new List<RecordEntry>();
     }

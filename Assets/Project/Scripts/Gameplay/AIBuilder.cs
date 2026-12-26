@@ -9,11 +9,12 @@ namespace MestreDoPC
         public static PcBuild Build(ComponentDatabaseSO db, MissionDataSO mission, AIProfileSO profile,
                                     float aiTime, int minAttempts = 3000, int wanted = 30, int maxAttempts = 15000)
         {
-            var cpus = db.GetAll<CpuDataSO>().ToList();
+            // Só entram peças que atendem aos requisitos: montagem que não cumpre o pedido não pontua.
+            var cpus = db.GetAll<CpuDataSO>().Where(c => c.cores >= mission.minCores).ToList();
             var mobos = db.GetAll<MotherboardDataSO>().ToList();
             var rams = db.GetAll<RamDataSO>().ToList();
-            var storages = db.GetAll<StorageDataSO>().ToList();
-            var gpus = db.GetAll<GpuDataSO>().ToList();
+            var storages = db.GetAll<StorageDataSO>().Where(s => s.capacityGB >= mission.minStorageGB).ToList();
+            var gpus = db.GetAll<GpuDataSO>().Where(g => g.vramGB >= mission.minGpuVramGB).ToList();
             var psus = db.GetAll<PsuDataSO>().ToList();
             var coolers = db.GetAll<CoolerDataSO>().ToList();
             var cases = db.GetAll<CaseDataSO>().ToList();
@@ -32,8 +33,8 @@ namespace MestreDoPC
                 var report = CompatibilityChecker.Validate(b);
                 if (report.HasErrors || CompatibilityChecker.MissingParts(b).Length > 0) continue;
 
-                int score = ScoreCalculator.Calculate(mission, b, report, b.TotalPrice, aiTime, 0).Total;
-                found.Add((b, score));
+                var result = ScoreCalculator.Calculate(mission, b, report, b.TotalPrice, aiTime, 0);
+                if (result.success) found.Add((b, result.Total));
             }
             if (found.Count == 0) return null;
 

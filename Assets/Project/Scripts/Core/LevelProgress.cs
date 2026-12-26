@@ -33,6 +33,12 @@ namespace MestreDoPC
                 .Select(r => r.missionId).Distinct().Count();
         }
 
+        // Venceu ao menos uma missão no nível mais difícil de cada modo: fim da história.
+        public static bool IsMaster =>
+            CompletedIn(GameMode.Assembly, Difficulty.Hard) > 0 &&
+            CompletedIn(GameMode.AIChallenge, Difficulty.Hard) > 0 &&
+            CompletedIn(GameMode.Maintenance, Difficulty.Hard) > 0;
+
         public static bool IsCompleted(string missionId)
             => SaveManager.Instance != null && SaveManager.Instance.Data.completedMissionIds.Contains(missionId);
 

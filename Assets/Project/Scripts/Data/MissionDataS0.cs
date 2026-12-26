@@ -18,7 +18,7 @@ namespace MestreDoPC
         public float timeLimitSeconds;                 // 0 = sem limite
 
 
-        [Header("Finalidade e preferências do cliente (valem pontos)")]
+        [Header("Finalidade e preferências do cliente (obrigatórias)")]
         public ClientPurpose purpose;
         public List<ClientPreference> preferences = new List<ClientPreference>();
 
@@ -27,5 +27,9 @@ namespace MestreDoPC
         public int minStorageGB;
         public int minCores;
         public int minGpuVramGB;
+
+        [Header("Desempenho")]
+        [Range(0, 100), Tooltip("Índice que dá a nota cheia de desempenho: perto do melhor possível com o orçamento. 0 = 100.")]
+        public int performanceTarget;
     }
 }

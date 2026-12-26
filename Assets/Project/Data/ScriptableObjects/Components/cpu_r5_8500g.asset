@@ -29,3 +29,5 @@ MonoBehaviour:
   bundledCooler: {fileID: 11400000, guid: 362531cde0948f29e8f355ed87ee3653, type: 2}
   integratedGpuName: Radeon 740M
   integratedVramGB: 2
+  performance: 63
+  integratedPerformance: 11
